@@ -1,0 +1,3205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City of Concord – Comprehensive Safety Action Plan</title>
+<style>
+/* =============================================
+   CITY OF CONCORD BRAND VARIABLES
+============================================= */
+:root {
+  --blue:        #005EB8;
+  --blue-dark:   #003d7a;
+  --blue-deep:   #00285a;
+  --yellow:      #FFC72C;
+  --yellow-lt:   #FFD966;
+  --green:       #4D8063;
+  --purple:      #3D405B;
+  --orange:      #F55326;
+  --grey:        #968C83;
+  --white:       #ffffff;
+  --off-white:   #f4f7fc;
+  --light-blue:  #e8f0fb;
+  --text-dark:   #0d1f38;
+  --text-mid:    #3a4f6a;
+  --text-light:  #6b839e;
+  --border:      #cddaee;
+  --shadow-sm:   0 2px 12px rgba(0,60,120,0.08);
+  --shadow-md:   0 6px 28px rgba(0,60,120,0.12);
+  --shadow-lg:   0 16px 48px rgba(0,60,120,0.18);
+  --radius:      14px;
+  --radius-sm:   8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Georgia', 'Georgia Pro', serif;
+  background: var(--white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* =============================================
+   TYPOGRAPHY
+============================================= */
+h1, h2, h3, h4 {
+  font-family: 'Georgia', 'Georgia Pro', serif;
+  line-height: 1.15;
+}
+
+p, li, label, input, textarea, select {
+  font-family: Arial, 'Aptos', Helvetica, sans-serif;
+  line-height: 1.65;
+}
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--yellow);
+  flex-shrink: 0;
+}
+
+.eyebrow.dark { color: var(--blue); }
+.eyebrow.dark::before { background: var(--blue); }
+
+/* =============================================
+   NAVIGATION
+============================================= */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--blue-deep);
+  border-bottom: 3px solid var(--yellow);
+  transition: all 0.3s ease;
+}
+
+#navbar.scrolled {
+  background: rgba(0, 40, 90, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 48px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav-logo-city {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+
+.nav-logo-project {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover { color: var(--yellow); background: rgba(255,199,44,0.1); }
+.nav-links a.active { color: var(--yellow); }
+
+.nav-cta {
+  background: var(--yellow) !important;
+  color: var(--blue-deep) !important;
+  font-weight: 700 !important;
+  padding: 9px 18px !important;
+  border-radius: 50px !important;
+}
+
+.nav-cta:hover {
+  background: var(--yellow-lt) !important;
+  color: var(--blue-deep) !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* =============================================
+   HERO
+============================================= */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--blue-deep);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 68px;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  background: url('https://static.wixstatic.com/media/a24bce_55c5b741e03d47eb902154abddd2d394~mv2.jpeg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a24bce_55c5b741e03d47eb902154abddd2d394~mv2.jpeg') center/cover no-repeat;
+  opacity: 0.18;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,40,90,0.97) 0%, rgba(0,62,120,0.85) 50%, rgba(0,40,90,0.6) 100%);
+}
+
+/* Diagonal slash motif — City of Concord brand signature */
+.hero-slash {
+  position: absolute;
+  bottom: 0; right: 10%;
+  width: 3px;
+  height: 70%;
+  background: linear-gradient(to top, var(--yellow), transparent);
+  transform: rotate(-18deg);
+  transform-origin: bottom center;
+  opacity: 0.5;
+}
+.hero-slash-2 {
+  position: absolute;
+  bottom: 0; right: 12%;
+  width: 1.5px;
+  height: 50%;
+  background: linear-gradient(to top, var(--yellow), transparent);
+  transform: rotate(-18deg);
+  transform-origin: bottom center;
+  opacity: 0.25;
+}
+.hero-slash-3 {
+  position: absolute;
+  bottom: 0; right: 8%;
+  width: 1px;
+  height: 35%;
+  background: linear-gradient(to top, rgba(255,199,44,0.6), transparent);
+  transform: rotate(-18deg);
+  transform-origin: bottom center;
+  opacity: 0.3;
+}
+
+/* Sunburst dots */
+.hero-dots {
+  position: absolute;
+  top: 80px; right: 60px;
+  width: 320px; height: 320px;
+  opacity: 0.04;
+  background-image: radial-gradient(circle, var(--yellow) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  border-radius: 50%;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 32px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-content { max-width: 660px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,199,44,0.12);
+  border: 1px solid rgba(255,199,44,0.3);
+  border-radius: 50px;
+  padding: 7px 16px;
+  margin-bottom: 28px;
+}
+
+.hero-badge-dot {
+  width: 8px; height: 8px;
+  background: var(--yellow);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.75); }
+}
+
+.hero-badge span {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.hero-content h1 {
+  font-size: clamp(32px, 4.5vw, 58px);
+  color: var(--white);
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.hero-content h1 em {
+  font-style: italic;
+  color: var(--yellow);
+}
+
+.hero-subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--yellow);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.hero-content p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background: var(--yellow);
+  color: var(--blue-deep);
+}
+.btn-primary:hover {
+  background: var(--yellow-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,199,44,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.4);
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.7);
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+.btn-blue:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,94,184,0.3);
+}
+
+/* Hero stats card */
+.hero-stats {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+
+.hero-stat-num {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: bold;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+}
+
+.hero-stat-sub {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  font-style: italic;
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.4);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+.scroll-hint svg { opacity: 0.5; }
+
+/* =============================================
+   SECTIONS GENERAL
+============================================= */
+section { position: relative; }
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 32px;
+}
+
+.section-label {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 28px; height: 2.5px;
+  background: var(--yellow);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: clamp(26px, 3.5vw, 40px);
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--text-mid);
+  line-height: 1.75;
+  max-width: 660px;
+}
+
+/* Two-col layout */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.two-col.reverse { direction: rtl; }
+.two-col.reverse > * { direction: ltr; }
+
+/* =============================================
+   SECTION: OVERVIEW
+============================================= */
+#overview {
+  background: var(--white);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.overview-card {
+  background: var(--off-white);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  border: 1.5px solid var(--border);
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.overview-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.overview-card:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+.overview-card:hover::before { transform: scaleX(1); }
+
+.card-icon {
+  width: 52px; height: 52px;
+  background: var(--light-blue);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.card-icon svg { color: var(--blue); }
+
+.overview-card h3 {
+  font-size: 17px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.overview-card p {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* Vision Zero banner */
+.vision-banner {
+  background: var(--blue);
+  border-radius: var(--radius);
+  padding: 48px;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.vision-banner::after {
+  content: '0';
+  position: absolute;
+  right: -20px; top: -30px;
+  font-family: Georgia, serif;
+  font-size: 220px;
+  font-weight: bold;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Diagonal slash on banner */
+.vision-slash {
+  position: absolute;
+  right: 260px; bottom: 0;
+  width: 2px; height: 80%;
+  background: linear-gradient(to top, var(--yellow), transparent);
+  transform: rotate(-15deg);
+  transform-origin: bottom;
+  opacity: 0.3;
+}
+
+.vision-banner h3 {
+  font-size: 26px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.vision-banner p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.65;
+  max-width: 560px;
+}
+
+/* =============================================
+   SECTION: PROJECT AREA
+============================================= */
+#project-area {
+  background: var(--blue-deep);
+  color: var(--white);
+}
+
+#project-area .section-label { color: var(--yellow-lt); }
+#project-area .section-title { color: var(--white); }
+#project-area .section-desc { color: rgba(255,255,255,0.7); }
+
+.map-container {
+  margin-top: 48px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.12);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.map-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-overlay-tag {
+  position: absolute;
+  top: 20px; left: 20px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.area-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.area-stat {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.area-stat:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--yellow);
+}
+
+.area-stat-num {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+
+.area-stat-label {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.4;
+}
+
+/* =============================================
+   SECTION: COMMUNITY INPUT
+============================================= */
+#community-input {
+  background: var(--off-white);
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.input-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 0.2s;
+}
+
+.input-card:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.input-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.input-card-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-blue { background: var(--light-blue); }
+.icon-yellow { background: rgba(255,199,44,0.15); }
+.icon-green { background: rgba(77,128,99,0.12); }
+.icon-orange { background: rgba(245,83,38,0.1); }
+
+.input-card h3 {
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.input-card p {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+.sample-concerns {
+  background: var(--light-blue);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+}
+
+.sample-concerns p {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.sample-concerns ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sample-concerns li {
+  font-size: 13px;
+  color: var(--text-mid);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sample-concerns li::before {
+  content: '→';
+  color: var(--blue);
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: var(--text-light);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* =============================================
+   SECTION: COLLISION HISTORY
+============================================= */
+#collision-history {
+  background: var(--white);
+}
+
+.collision-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 64px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.collision-map-link {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s;
+  text-decoration: none;
+  position: relative;
+}
+
+.collision-map-link:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.collision-map-link img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+}
+
+.map-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,40,90,0.85) 0%, transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.collision-map-link:hover .map-cta-overlay { opacity: 1; }
+
+.map-cta-overlay span {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.severity-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--off-white);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.legend-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+}
+
+.dot-fatal { background: #c0392b; }
+.dot-severe { background: #e67e22; }
+.dot-visible { background: #f1c40f; }
+.dot-complaint { background: #27ae60; }
+
+.legend-item-text { flex: 1; }
+
+.legend-item-name {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.legend-item-desc {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.collision-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.collision-stat-card {
+  background: var(--blue);
+  border-radius: var(--radius);
+  padding: 28px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.collision-stat-card.yellow-card {
+  background: var(--yellow);
+  color: var(--blue-deep);
+}
+
+.collision-stat-icon {
+  width: 52px; height: 52px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.yellow-card .collision-stat-icon { background: rgba(0,40,90,0.12); }
+
+.collision-stat-num {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.collision-stat-label {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.35;
+}
+
+.collision-period {
+  background: var(--light-blue);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.collision-period svg { color: var(--blue); flex-shrink: 0; }
+
+.collision-period-text {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+
+.collision-period-text strong { color: var(--blue); }
+
+/* =============================================
+   SECTION: PLAN UPDATES
+============================================= */
+#plan-updates {
+  background: var(--off-white);
+  padding: 0;
+  display: block;
+  visibility: visible;
+}
+
+.updates-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 64px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue), var(--border));
+}
+
+.timeline-item {
+  display: flex;
+  gap: 24px;
+  padding: 0 0 36px 0;
+  position: relative;
+  opacity: 1;
+  animation: fadeUp 0.4s forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.2s; }
+.timeline-item:nth-child(3) { animation-delay: 0.3s; }
+.timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 1; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item { animation: none; }
+}
+
+.timeline-dot {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 3px var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.timeline-dot.done { background: var(--green); box-shadow: 0 0 0 3px var(--green); }
+.timeline-dot.current { background: var(--yellow); box-shadow: 0 0 0 3px var(--yellow); }
+
+.timeline-body {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex: 1;
+}
+
+.timeline-date {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.timeline-title {
+  font-size: 15px;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.timeline-body p {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.timeline-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.tag-complete { background: rgba(77,128,99,0.12); color: var(--green); }
+.tag-active { background: rgba(255,199,44,0.2); color: #8a6a00; }
+.tag-upcoming { background: var(--light-blue); color: var(--blue); }
+
+/* Phase sidebar */
+.phase-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.phase-header {
+  background: var(--blue);
+  padding: 22px 24px;
+}
+
+.phase-header h4 {
+  font-size: 16px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.phase-header p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+}
+
+.phase-list {
+  padding: 8px 0;
+}
+
+.phase-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.phase-item:last-child { border-bottom: none; }
+.phase-item:hover { background: var(--off-white); }
+
+.phase-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phase-num.done { background: var(--green); color: var(--white); }
+.phase-num.active { background: var(--yellow); color: var(--blue-deep); }
+
+.phase-name {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--text-dark);
+  font-weight: 500;
+  flex: 1;
+}
+
+.phase-status {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* =============================================
+   SECTION: FEEDBACK
+============================================= */
+#feedback {
+  background: var(--white);
+  padding: 0;
+  display: block;
+  visibility: visible;
+}
+
+.feedback-layout {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 64px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.feedback-form {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 7px;
+  letter-spacing: 0.02em;
+}
+
+.form-group label span { color: #c0392b; margin-left: 2px; }
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--off-white);
+  transition: all 0.2s;
+  outline: none;
+  appearance: none;
+}
+
+.form-control:focus {
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(0,94,184,0.1);
+}
+
+textarea.form-control { resize: vertical; min-height: 110px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 15px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-submit:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,94,184,0.3);
+}
+
+.feedback-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-block {
+  background: var(--off-white);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1.5px solid var(--border);
+}
+
+.info-block h4 {
+  font-size: 16px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-block h4 svg { color: var(--blue); }
+
+.info-block p {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+.subscribe-block {
+  background: var(--blue);
+  border-radius: var(--radius);
+  padding: 32px;
+  color: var(--white);
+}
+
+.subscribe-block h4 {
+  font-size: 18px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.subscribe-block p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.subscribe-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.subscribe-input-row input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.subscribe-input-row input::placeholder { color: rgba(255,255,255,0.5); }
+.subscribe-input-row input:focus { background: rgba(255,255,255,0.18); border-color: var(--yellow); }
+
+.subscribe-input-row button {
+  padding: 12px 20px;
+  background: var(--yellow);
+  color: var(--blue-deep);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.subscribe-input-row button:hover { background: var(--yellow-lt); }
+
+/* =============================================
+   FOOTER
+============================================= */
+footer {
+  background: var(--blue-deep);
+  border-top: 3px solid var(--yellow);
+  color: var(--white);
+  padding: 64px 32px 32px;
+  display: block;
+  visibility: visible;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand h3 {
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-partner-badge {
+  background: rgba(255,199,44,0.12);
+  border: 1px solid rgba(255,199,44,0.25);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.footer-col h4 {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  font-family: Arial, sans-serif;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--yellow); }
+
+.footer-contact p {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+}
+
+.footer-contact strong {
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+
+.footer-contact a {
+  color: var(--yellow);
+  text-decoration: none;
+}
+
+.footer-contact a:hover { text-decoration: underline; }
+
+.footer-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 24px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom-links a {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom-links a:hover { color: var(--yellow); }
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .hero-stat { padding-bottom: 0; border-bottom: none; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+  .collision-layout { grid-template-columns: 1fr; }
+  .collision-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+  .updates-layout { grid-template-columns: 1fr; }
+  .feedback-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .area-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 68px; left: 0; right: 0;
+    background: var(--blue-deep);
+    padding: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .section-inner { padding: 64px 20px; }
+  .hero-inner { padding: 48px 20px; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .input-grid { grid-template-columns: 1fr; }
+  .vision-banner { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .collision-sidebar { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .area-stats { grid-template-columns: 1fr 1fr; }
+}
+
+/* =============================================
+   UTILITY
+============================================= */
+.text-blue { color: var(--blue); }
+.text-yellow { color: var(--yellow); }
+.text-center { text-align: center; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+
+.success-msg {
+  display: none;
+  background: rgba(77,128,99,0.1);
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* =============================================
+   SECTION: MAP COMPLAINTS
+============================================= */
+#map-complaints {
+  background: var(--off-white);
+  padding: 80px 0;
+  display: block;
+  visibility: visible;
+}
+
+#map-complaints .section-title { margin-bottom: 12px; }
+#map-complaints .section-desc { max-width: 640px; margin-bottom: 32px; }
+
+.map-complaints-container {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+#map-complaints-map {
+  width: 100%;
+  height: 560px;
+  min-height: 400px;
+}
+
+.map-complaints-instruction {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-mid);
+  padding: 16px 24px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+/* Complaint modal */
+.complaint-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,13,31,0.6);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.complaint-modal-overlay.open {
+  display: flex;
+}
+
+.complaint-modal {
+  background: var(--white);
+  border-radius: var(--radius);
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.complaint-modal-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.complaint-modal-header h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.complaint-modal-header p {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+
+.complaint-modal-body {
+  padding: 24px;
+}
+
+.complaint-modal-body label {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.complaint-modal-body input,
+.complaint-modal-body textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+
+.complaint-modal-body input:focus,
+.complaint-modal-body textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.complaint-modal-body textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.complaint-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.complaint-modal-actions .btn { margin: 0; }
+
+.complaint-modal-actions .btn-outline {
+  background: transparent;
+  color: var(--text-dark);
+  border: 2px solid var(--border);
+}
+
+.complaint-modal-actions .btn-outline:hover {
+  background: var(--off-white);
+  border-color: var(--text-mid);
+}
+
+/* =============================================
+   SECTION: COLLISION SNAPSHOT
+============================================= */
+#collision-snapshot {
+  background: var(--blue-deep);
+  color: var(--white);
+}
+
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.snap-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.snap-card:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-3px);
+}
+
+.snap-card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.snap-card-icon.red { background: rgba(192,57,43,0.25); }
+.snap-card-icon.orange { background: rgba(230,126,34,0.25); }
+.snap-card-icon.blue-ic { background: rgba(0,94,184,0.3); }
+.snap-card-icon.yellow-ic { background: rgba(255,199,44,0.25); }
+.snap-card-icon.green-ic { background: rgba(77,128,99,0.3); }
+.snap-card-icon.purple-ic { background: rgba(61,64,91,0.4); }
+
+.snap-num {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: var(--yellow);
+}
+
+.snap-label {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+
+.snap-sub {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 8px;
+}
+
+.snapshot-secondary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.snap-mini {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.snap-mini-num {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.snap-mini-label {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.3;
+}
+
+.top-locations-row {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.top-loc-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.top-loc-card h4 {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+  margin-bottom: 20px;
+}
+
+.loc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.loc-row:last-child { border-bottom: none; }
+
+.loc-rank {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: rgba(255,199,44,0.15);
+  color: var(--yellow);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.loc-name {
+  flex: 1;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+
+.loc-count {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--yellow);
+}
+
+.loc-count-label {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  text-align: right;
+}
+
+/* =============================================
+   SECTION: KEY INSIGHTS
+============================================= */
+#key-insights {
+  background: var(--white);
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.insights-grid .insight-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: 600px;
+  justify-self: center;
+  width: 100%;
+}
+
+.insight-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.insight-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.insight-header {
+  padding: 24px 28px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.insight-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.insight-icon.bg-red { background: rgba(192,57,43,0.1); color: #c0392b; }
+.insight-icon.bg-orange { background: rgba(245,83,38,0.1); color: var(--orange); }
+.insight-icon.bg-blue { background: rgba(0,94,184,0.1); color: var(--blue); }
+.insight-icon.bg-purple { background: rgba(61,64,91,0.12); color: var(--purple); }
+.insight-icon.bg-green { background: rgba(77,128,99,0.1); color: var(--green); }
+
+.insight-title {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.insight-subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.insight-body {
+  padding: 0 28px 24px;
+}
+
+.insight-stat-row {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.insight-bar-segment {
+  height: 8px;
+  border-radius: 4px;
+  min-width: 4px;
+}
+
+.insight-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.insight-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.insight-legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.insight-detail {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.insight-detail strong { color: var(--text-dark); }
+
+.insight-big-num {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.insight-metric-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.insight-metric {
+  text-align: center;
+  flex: 1;
+  padding: 12px 8px;
+  background: var(--off-white);
+  border-radius: var(--radius-sm);
+}
+
+.insight-metric-num {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.insight-metric-label {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Responsive additions for new sections */
+@media (max-width: 1024px) {
+  .snapshot-grid { grid-template-columns: repeat(2, 1fr); }
+  .snapshot-secondary { grid-template-columns: repeat(3, 1fr); }
+  .top-locations-row { grid-template-columns: 1fr; }
+  .insights-grid { grid-template-columns: 1fr; }
+  .insights-grid .insight-card:last-child:nth-child(odd) { max-width: none; }
+}
+@media (max-width: 768px) {
+  .snapshot-grid { grid-template-columns: 1fr 1fr; }
+  .snapshot-secondary { grid-template-columns: 1fr 1fr; }
+  .insight-metric-row { flex-direction: column; gap: 12px; }
+}
+
+</style>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- =============================================
+     NAVIGATION
+============================================= -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img class="nav-logo-icon" src="data:image/png;base64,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" alt="City of Concord logo">
+      <div class="nav-logo-text">
+        <span class="nav-logo-city">City of Concord</span>
+        <span class="nav-logo-project">Safety Action Plan</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#overview">Project Overview</a></li>
+      <li><a href="#project-area">Project Area</a></li>
+      <li><a href="#community-input">Community Input</a></li>
+      <li><a href="#collision-history">Collision History</a></li>
+      <li><a href="#plan-updates">Plan Updates</a></li>
+      <li><a href="#map-complaints">Map Complaints</a></li>
+      <li><a href="#feedback" class="nav-cta">Provide Feedback</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- =============================================
+     HERO
+============================================= -->
+<section id="hero">
+  <div class="hero-bg-image"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-slash-2"></div>
+  <div class="hero-slash-3"></div>
+  <div class="hero-dots"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Federally Funded · U.S. DOT Safe Streets for All</span>
+      </div>
+      <p class="hero-subtitle">City of Concord</p>
+      <h1>Comprehensive<br><em>Safety Action Plan</em></h1>
+      <p>The City of Concord is committed to eliminating traffic fatalities and severe injuries on our streets. Through the federal Safe Streets and Roads for All (SS4A) program, we are developing a data-driven Comprehensive Safety Action Plan to identify high-risk locations and implement proven strategies that improve safety for all road users.</p>
+      <p style="margin-top: 8px;">This effort combines crash data analysis, roadway conditions, and community input to prioritize investments where they will have the greatest impact. Our goal is simple: safer streets for drivers, pedestrians, bicyclists, and transit riders, today and for the future.</p>
+      <div class="hero-actions">
+        <a href="#community-input" class="btn btn-primary">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Take the Survey
+        </a>
+        <a href="#overview" class="btn btn-outline">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">2021–25</div>
+        <div class="hero-stat-label">Collision data analyzed across Concord's city limits</div>
+        <div class="hero-stat-sub">Source: Statewide Integrated Traffic Records System</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">~0</div>
+        <div class="hero-stat-label">Goal: fatalities &amp; severe injuries on Concord streets</div>
+        <div class="hero-stat-sub">Safe System / Vision Zero framework</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">SS4A</div>
+        <div class="hero-stat-label">Federal grant program funding this plan &amp; future safety projects</div>
+        <div class="hero-stat-sub">U.S. Department of Transportation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- =============================================
+     PROJECT OVERVIEW
+============================================= -->
+<section id="overview">
+  <div class="section-inner">
+    <div class="section-label">Project Overview</div>
+    <h2 class="section-title">Building a Safer Concord<br>for Every Road User</h2>
+    <p class="section-desc">The City of Concord is developing a Comprehensive Safety Action Plan (CSAP) through the U.S. Department of Transportation's Safe Streets and Roads for All (SS4A) grant program. This effort combines crash data analysis, roadway conditions, and community input to identify high-risk locations and prioritize investments where they will have the greatest impact. Our goal is simple: safer streets for drivers, pedestrians, bicyclists, and transit riders, today and for the future. The CSAP will serve as a roadmap to significantly reduce, and ultimately eliminate, traffic fatalities and severe injuries on Concord streets through proven, data-driven safety strategies and fundable infrastructure improvements.</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="card-icon">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3>Data-Driven Analysis</h3>
+        <p>We analyze five years of collision data to identify high-injury corridors, dangerous intersections, and vulnerable road user patterns across the City.</p>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Community Engagement</h3>
+        <p>Your lived experience matters. We're gathering input from residents across all neighborhoods and travel modes to ensure our plan reflects the needs of all Concord community members.</p>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>All Road Users</h3>
+        <p>The plan addresses safety for every person who uses Concord's streets, including pedestrians, cyclists, seniors, transit riders, and drivers, with a focus on the locations presenting the highest crash risk.</p>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Actionable Projects</h3>
+        <p>The CSAP will prioritize specific, fundable infrastructure improvements such as crosswalks, signals, lighting, and bike lanes that deliver measurable safety gains.</p>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Safe System Approach</h3>
+        <p>Following federal best practices, we design streets so that human errors don't result in death or serious injury, making the entire system more forgiving for all users.</p>
+      </div>
+      <div class="overview-card">
+        <div class="card-icon">
+          <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Federal Partnership</h3>
+        <p>SS4A funding positions Concord for future implementation grants, allowing us to build on this plan and deliver real capital improvements to our most dangerous corridors.</p>
+      </div>
+    </div>
+
+    <div class="vision-banner">
+      <div class="vision-slash"></div>
+      <div>
+        <div class="eyebrow" style="color:var(--yellow);">Our Goal</div>
+        <h3>Vision Zero: Reducing Fatalities &amp; Severe Injuries to Near Zero</h3>
+        <p>The Safe Streets and Roads for All program is built on a bold premise: that traffic deaths are not inevitable. By combining rigorous data analysis, community input, and proven engineering strategies, Concord is taking a proactive, federally supported approach to making our streets safer for every person who uses them.</p>
+      </div>
+      <div style="flex-shrink:0;">
+        <a href="#community-input" class="btn btn-primary">Share Your Input</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PROJECT AREA
+============================================= -->
+<section id="project-area">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--yellow-lt);">Project Area</div>
+    <h2 class="section-title" style="color:var(--white);">The City of Concord<br>Study Area</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.7);">The Comprehensive Safety Action Plan covers the full extent of Concord's city limits, with a focus on the High Injury Network, the corridors and intersections where the greatest concentration of severe and fatal collisions occur.</p>
+
+    <div class="map-container">
+      <img src="https://static.wixstatic.com/media/a24bce_7c24d672859e42df8daf5a92ed798d33~mv2.jpg/v1/fill/w_986,h_638,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/00_Concord_Vicinity_Map.jpg" alt="City of Concord Project Area Map" style="width:100%; max-height:520px; object-fit:cover;">
+      <div class="map-overlay-tag">📍 City of Concord, Full City Limits</div>
+    </div>
+
+    <div class="area-stats">
+      <div class="area-stat">
+        <div class="area-stat-num">~31</div>
+        <div class="area-stat-label">Square miles of City streets analyzed</div>
+      </div>
+      <div class="area-stat">
+        <div class="area-stat-num">~122K</div>
+        <div class="area-stat-label">Concord residents served by this plan</div>
+      </div>
+      <div class="area-stat">
+        <div class="area-stat-num">5 yrs</div>
+        <div class="area-stat-label">Collision data reviewed (2021–2025)</div>
+      </div>
+      <div class="area-stat">
+        <div class="area-stat-num">All</div>
+        <div class="area-stat-label">Road users included: drivers, pedestrians, cyclists &amp; more</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     COMMUNITY INPUT
+============================================= -->
+<section id="community-input">
+  <div class="section-inner">
+    <div class="section-label dark">Community Input</div>
+    <h2 class="section-title">Your Voice Shapes<br>This Plan</h2>
+    <p class="section-desc">Data tells us where collisions happen, but residents tell us why streets feel unsafe. Both are essential. We need input from people who walk, bike, drive, and take the bus in Concord every day.</p>
+
+    <div class="input-grid">
+      <div class="input-card">
+        <div class="input-card-header">
+          <div class="input-card-icon icon-blue">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div>
+            <h3>Take the Traffic Safety Survey</h3>
+            <p>Help us understand your daily safety experiences across Concord. The survey takes about five minutes and covers travel habits, safety concerns, dangerous locations, and improvement priorities.</p>
+          </div>
+        </div>
+        <a href="#feedback" class="btn btn-blue" style="align-self:flex-start;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          Start the Survey
+        </a>
+        <p class="disclaimer">Responses are anonymous and confidential. Takes approximately 5 minutes.</p>
+      </div>
+
+      <div class="input-card">
+        <div class="input-card-header">
+          <div class="input-card-icon icon-orange">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="#F55326" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Report a Traffic Safety Concern</h3>
+            <p>Know a specific intersection or street segment that feels dangerous? Use our interactive map tool to pin your concern directly on the map with a description.</p>
+          </div>
+        </div>
+        <div class="sample-concerns">
+          <p>Sample concerns</p>
+          <ul>
+            <li>This roadway segment is unsafe for walking and biking</li>
+            <li>Cars don't stop at this stop-controlled intersection</li>
+            <li>Speeding on this residential street</li>
+            <li>No safe place to cross this major arterial</li>
+          </ul>
+        </div>
+        <a href="https://app.maptionnaire.com/q/concordroadsafety" target="_blank" class="btn btn-primary" style="align-self:flex-start;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Report Your Concern
+        </a>
+        <p class="disclaimer">Note: The City may disclose certain information provided as part of public feedback under applicable open records laws.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     COLLISION HISTORY
+============================================= -->
+<section id="collision-history">
+  <div class="section-inner">
+    <div class="section-label dark">Collision History</div>
+    <h2 class="section-title">Where Collisions<br>Are Happening</h2>
+    <p class="section-desc">The interactive map below displays all collisions within Concord's city limits from January 2021 through December 2025, color-coded by severity. Use it to explore hot spots, zoom in on specific corridors, and understand collision patterns in your neighborhood.</p>
+
+    <div class="collision-layout">
+      <div>
+        <!-- INTERACTIVE MAP LINK: Replace "#" below with the ArcGIS map URL when ready -->
+        <a href="#" target="_blank" class="collision-map-link" id="collision-map-link">
+          <img src="https://static.wixstatic.com/media/a24bce_1d86a9427977442797d1d755615e013a~mv2.jpg/v1/fill/w_836,h_470,al_c,lg_1,q_85,enc_avif,quality_auto/a24bce_1d86a9427977442797d1d755615e013a~mv2.jpg" alt="Interactive Collision History Map">
+          <div class="map-cta-overlay">
+            <span>Open Interactive Map ↗</span>
+          </div>
+        </a>
+
+        <div style="margin-top:28px;">
+          <p style="font-family:Arial,sans-serif;font-size:13px;color:var(--text-mid);margin-bottom:16px;font-weight:700;">How to use the map:</p>
+          <ol style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;gap:12px;align-items:flex-start;font-family:Arial,sans-serif;font-size:13px;color:var(--text-mid);">
+              <span style="width:22px;height:22px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">1</span>
+              Navigate the map to find collision hot spots
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-family:Arial,sans-serif;font-size:13px;color:var(--text-mid);">
+              <span style="width:22px;height:22px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">2</span>
+              Use mouse wheel or buttons to zoom and pan
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-family:Arial,sans-serif;font-size:13px;color:var(--text-mid);">
+              <span style="width:22px;height:22px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">3</span>
+              Toggle the interactive legend to filter by severity
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-family:Arial,sans-serif;font-size:13px;color:var(--text-mid);">
+              <span style="width:22px;height:22px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">4</span>
+              Click any collision point for detailed information
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="collision-sidebar">
+        <div class="collision-period">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <div class="collision-period-text">
+            <strong>Data Period: January 2021 – December 2025</strong><br>
+            Five years of collision records across all City streets
+          </div>
+        </div>
+
+        <div class="collision-stat-card">
+          <div class="collision-stat-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="collision-stat-num">Fatal &amp; KSI</div>
+            <div class="collision-stat-label">Killed or Seriously Injured collisions are the focus of the High Injury Network analysis</div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">Collision Severity Legend</p>
+          <div class="severity-legend">
+            <div class="legend-item">
+              <div class="legend-dot dot-fatal"></div>
+              <div class="legend-item-text">
+                <div class="legend-item-name">Fatal (K)</div>
+                <div class="legend-item-desc">Collision resulting in at least one fatality</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot dot-severe"></div>
+              <div class="legend-item-text">
+                <div class="legend-item-name">Severe Injury (A)</div>
+                <div class="legend-item-desc">Incapacitating injury requiring hospitalization</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot dot-visible"></div>
+              <div class="legend-item-text">
+                <div class="legend-item-name">Visible Injury (B)</div>
+                <div class="legend-item-desc">Evident injury not requiring hospitalization</div>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot dot-complaint"></div>
+              <div class="legend-item-text">
+                <div class="legend-item-name">Complaint of Pain (C)</div>
+                <div class="legend-item-desc">Reported pain with no visible injury</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MAP BUTTON LINK: Replace "#" with URL when ready -->
+        <a href="#" target="_blank" id="collision-map-btn" class="btn btn-blue" style="justify-content:center;">
+          Open Interactive Collision Map ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     COLLISION SNAPSHOT (Data at a Glance)
+============================================= -->
+<section id="collision-snapshot">
+  <div class="section-inner">
+    <div class="eyebrow">Collision Data Snapshot</div>
+    <h2 class="section-title" style="color:var(--white);">Concord Collision Data<br>at a Glance</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.65);">Between 2020 and 2025, there were 2,108 reported collisions on Concord streets. Of those, 191 resulted in someone being killed or severely injured (KSI). Here is a high-level look at the data driving this plan.</p>
+
+    <!-- Primary stat cards -->
+    <div class="snapshot-grid">
+      <div class="snap-card">
+        <div class="snap-card-icon red">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#c0392b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="snap-num">191</div>
+        <div class="snap-label">KSI Collisions</div>
+        <div class="snap-sub">Killed or Severely Injured, 2020-2025</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-card-icon orange">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#e67e22" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <div class="snap-num">23</div>
+        <div class="snap-label">Fatal Collisions</div>
+        <div class="snap-sub">24 lives lost over 6 years</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-card-icon blue-ic">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#005EB8" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div class="snap-num">168</div>
+        <div class="snap-label">Severe Injury Collisions</div>
+        <div class="snap-sub">Incapacitating injuries requiring hospitalization</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-card-icon yellow-ic">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#FFC72C" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="snap-num">2,108</div>
+        <div class="snap-label">Total Collisions</div>
+        <div class="snap-sub">All severity levels, 2020-2025</div>
+      </div>
+    </div>
+
+    <!-- Secondary mini stats -->
+    <div class="snapshot-secondary">
+      <div class="snap-mini">
+        <div class="snap-mini-num">53</div>
+        <div class="snap-mini-label">Pedestrian KSI</div>
+      </div>
+      <div class="snap-mini">
+        <div class="snap-mini-num">25</div>
+        <div class="snap-mini-label">Bicycle KSI</div>
+      </div>
+      <div class="snap-mini">
+        <div class="snap-mini-num">36</div>
+        <div class="snap-mini-label">Motorcycle KSI</div>
+      </div>
+      <div class="snap-mini">
+        <div class="snap-mini-num">44</div>
+        <div class="snap-mini-label">Alcohol-Related KSI</div>
+      </div>
+      <div class="snap-mini">
+        <div class="snap-mini-num">75</div>
+        <div class="snap-mini-label">Nighttime KSI</div>
+      </div>
+    </div>
+
+    <!-- Top 5 locations -->
+    <div class="top-locations-row">
+      <div class="top-loc-card">
+        <h4>Top 5 Corridors by KSI Collisions</h4>
+        <div class="loc-row">
+          <span class="loc-rank">1</span>
+          <span class="loc-name">Clayton Road</span>
+          <span style="text-align:right;"><span class="loc-count">22</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">2</span>
+          <span class="loc-name">Willow Pass Road</span>
+          <span style="text-align:right;"><span class="loc-count">18</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">3</span>
+          <span class="loc-name">Treat Boulevard</span>
+          <span style="text-align:right;"><span class="loc-count">15</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">4</span>
+          <span class="loc-name">Monument Boulevard</span>
+          <span style="text-align:right;"><span class="loc-count">13</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">5</span>
+          <span class="loc-name">Concord Avenue</span>
+          <span style="text-align:right;"><span class="loc-count">12</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+      </div>
+
+      <div class="top-loc-card">
+        <h4>Top 5 Intersections by KSI Collisions</h4>
+        <div class="loc-row">
+          <span class="loc-rank">1</span>
+          <span class="loc-name">Treat Blvd &amp; Oak Grove Rd</span>
+          <span style="text-align:right;"><span class="loc-count">3</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">2</span>
+          <span class="loc-name">Treat Blvd &amp; Turtle Creek Rd</span>
+          <span style="text-align:right;"><span class="loc-count">3</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">3</span>
+          <span class="loc-name">Olivera Rd &amp; Northwood Dr</span>
+          <span style="text-align:right;"><span class="loc-count">3</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">4</span>
+          <span class="loc-name">Clayton Rd &amp; Fry Way</span>
+          <span style="text-align:right;"><span class="loc-count">2</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+        <div class="loc-row">
+          <span class="loc-rank">5</span>
+          <span class="loc-name">Willow Pass Rd &amp; Port Chicago Hwy</span>
+          <span style="text-align:right;"><span class="loc-count">2</span><br><span class="loc-count-label">KSI</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     KEY INSIGHTS
+============================================= -->
+<section id="key-insights">
+  <div class="section-inner">
+    <div class="section-label dark">Key Insights</div>
+    <h2 class="section-title">What the Data<br>Tells Us</h2>
+    <p class="section-desc">Five critical findings from the collision analysis that will shape Concord's safety priorities and countermeasure strategies.</p>
+
+    <div class="insights-grid">
+
+      <!-- INSIGHT 1: Corridor vs Intersection -->
+      <div class="insight-card">
+        <div class="insight-header">
+          <div class="insight-icon bg-blue">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </div>
+          <div>
+            <div class="insight-title">Most KSI Collisions Happen on Corridors, Not at Intersections</div>
+            <div class="insight-subtitle">Location Type Analysis</div>
+          </div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-stat-row">
+            <div class="insight-bar-segment" style="flex:66;background:var(--blue);border-radius:4px 0 0 4px;"></div>
+            <div class="insight-bar-segment" style="flex:34;background:var(--yellow);border-radius:0 4px 4px 0;"></div>
+          </div>
+          <div class="insight-legend">
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:var(--blue);"></div> Corridor/Segment: 126 (66%)</div>
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:var(--yellow);"></div> Intersection: 65 (34%)</div>
+          </div>
+          <p class="insight-detail">Two-thirds of all KSI collisions occur along road segments between intersections, not at the intersections themselves. The top five corridors alone (Clayton Rd, Willow Pass Rd, Treat Blvd, Monument Blvd, Concord Ave) account for <strong>80 KSI collisions, or 42% of the citywide total</strong>. This points to the need for corridor-wide safety treatments like speed management, lighting, and lane redesign.</p>
+        </div>
+      </div>
+
+      <!-- INSIGHT 2: Vulnerable Road Users -->
+      <div class="insight-card">
+        <div class="insight-header">
+          <div class="insight-icon bg-red">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="insight-title">Pedestrians, Bicyclists, and Motorcyclists Make Up 60% of All KSI</div>
+            <div class="insight-subtitle">Mode of Travel Analysis</div>
+          </div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-metric-row">
+            <div class="insight-metric">
+              <div class="insight-metric-num">53</div>
+              <div class="insight-metric-label">Pedestrian KSI</div>
+            </div>
+            <div class="insight-metric">
+              <div class="insight-metric-num">36</div>
+              <div class="insight-metric-label">Motorcycle KSI</div>
+            </div>
+            <div class="insight-metric">
+              <div class="insight-metric-num">25</div>
+              <div class="insight-metric-label">Bicycle KSI</div>
+            </div>
+          </div>
+          <p class="insight-detail">Although pedestrians and bicyclists represent a small share of all road users, they are involved in <strong>78 of 191 KSI collisions (41%)</strong>. Pedestrians alone account for <strong>9 of 23 fatalities (39%)</strong>. This confirms the need for enhanced crosswalks, pedestrian signals, protected bike infrastructure, and traffic calming near schools and transit stops.</p>
+        </div>
+      </div>
+
+      <!-- INSIGHT 3: Broadside + Pedestrian collision types -->
+      <div class="insight-card">
+        <div class="insight-header">
+          <div class="insight-icon bg-orange">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16M2 12h20"/></svg>
+          </div>
+          <div>
+            <div class="insight-title">Broadside and Pedestrian Collisions Are the Deadliest Types</div>
+            <div class="insight-subtitle">Collision Type and Severity Analysis</div>
+          </div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-stat-row">
+            <div class="insight-bar-segment" style="flex:54;background:#e67e22;border-radius:4px 0 0 4px;" title="Broadside: 54"></div>
+            <div class="insight-bar-segment" style="flex:53;background:#c0392b;" title="Pedestrian: 53"></div>
+            <div class="insight-bar-segment" style="flex:26;background:var(--blue);" title="Hit Object: 26"></div>
+            <div class="insight-bar-segment" style="flex:19;background:var(--purple);" title="Rear End: 19"></div>
+            <div class="insight-bar-segment" style="flex:18;background:var(--green);" title="Head-On: 18"></div>
+            <div class="insight-bar-segment" style="flex:21;background:var(--grey);border-radius:0 4px 4px 0;" title="Other: 21"></div>
+          </div>
+          <div class="insight-legend">
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:#e67e22;"></div> Broadside: 54</div>
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:#c0392b;"></div> Pedestrian: 53</div>
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:var(--blue);"></div> Hit Object: 26</div>
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:var(--purple);"></div> Rear End: 19</div>
+            <div class="insight-legend-item"><div class="insight-legend-dot" style="background:var(--green);"></div> Head-On: 18</div>
+          </div>
+          <p class="insight-detail">Broadside (T-bone) and pedestrian-involved collisions together represent <strong>56% of all KSI events</strong>. Broadside crashes often point to intersection design issues such as inadequate signal timing or sight distance, while pedestrian collisions highlight the need for improved crossings and reduced vehicle speeds.</p>
+        </div>
+      </div>
+
+      <!-- INSIGHT 4: Alcohol + Nighttime -->
+      <div class="insight-card">
+        <div class="insight-header">
+          <div class="insight-icon bg-purple">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 8l4 4-4 4M7 16l-4-4 4-4"/><path d="M21 12H3"/></svg>
+          </div>
+          <div>
+            <div class="insight-title">Alcohol and Darkness Are Major Contributing Factors</div>
+            <div class="insight-subtitle">Alcohol, Lighting, and Time of Day</div>
+          </div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-metric-row">
+            <div class="insight-metric">
+              <div class="insight-metric-num" style="color:#c0392b;">23%</div>
+              <div class="insight-metric-label">Alcohol-Involved KSI</div>
+            </div>
+            <div class="insight-metric">
+              <div class="insight-metric-num" style="color:var(--purple);">39%</div>
+              <div class="insight-metric-label">Dark/Nighttime KSI</div>
+            </div>
+            <div class="insight-metric">
+              <div class="insight-metric-num" style="color:var(--orange);">40%</div>
+              <div class="insight-metric-label">PM Peak (2-7 PM)</div>
+            </div>
+          </div>
+          <p class="insight-detail">Nearly <strong>1 in 4 KSI collisions involve alcohol</strong>, and <strong>39% occur in dark conditions</strong>. The afternoon and evening hours between 2:00 PM and 7:00 PM are the most dangerous period, accounting for 76 of 191 KSI collisions. These patterns support strategies that combine improved street lighting, high-visibility crosswalks, and targeted enforcement during peak risk windows.</p>
+        </div>
+      </div>
+
+      <!-- INSIGHT 5: Weather / Clear conditions -->
+      <div class="insight-card">
+        <div class="insight-header">
+          <div class="insight-icon bg-green">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <div>
+            <div class="insight-title">Most KSI Collisions Happen in Clear Weather and Daylight</div>
+            <div class="insight-subtitle">Weather and Conditions Analysis</div>
+          </div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-metric-row">
+            <div class="insight-metric">
+              <div class="insight-metric-num">87%</div>
+              <div class="insight-metric-label">Clear Weather</div>
+            </div>
+            <div class="insight-metric">
+              <div class="insight-metric-num">57%</div>
+              <div class="insight-metric-label">Daylight Hours</div>
+            </div>
+          </div>
+          <p class="insight-detail">The vast majority of KSI collisions (167 of 191) occur in clear weather, and 57% happen during daylight. This means <strong>poor weather is not the primary issue</strong>. Instead, roadway design, vehicle speeds, and driver behavior are the dominant factors. Effective countermeasures should focus on the built environment: intersection geometry, signal design, speed management, and safer pedestrian crossings.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PLAN UPDATES
+============================================= -->
+<section id="plan-updates">
+  <div class="section-inner">
+    <div class="section-label dark">Plan Updates</div>
+    <h2 class="section-title">Project Timeline<br>&amp; Latest Updates</h2>
+    <p class="section-desc">Follow along as the Comprehensive Safety Action Plan takes shape. We'll post key milestones, newly available data, and upcoming engagement opportunities here.</p>
+
+    <div class="updates-layout">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot done">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-date">January 2026</div>
+            <h3 class="timeline-title">Collision History Data Published</h3>
+            <p>Five years of collision data (2021–2025) for the City of Concord is now available in the interactive map. View fatal and severe injury locations across all city streets.</p>
+            <span class="timeline-tag tag-complete">✓ Complete</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot done">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-date">February 2026</div>
+            <h3 class="timeline-title">Project Website Launched</h3>
+            <p>The SS4A project webpage is live. Community members can now learn about the plan, explore collision data, and submit traffic safety concerns.</p>
+            <span class="timeline-tag tag-complete">✓ Complete</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot current">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#003d7a" stroke-width="3"><circle cx="12" cy="12" r="5" fill="#003d7a"/></svg>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-date">Now Open</div>
+            <h3 class="timeline-title">Community Safety Survey</h3>
+            <p>The public survey is open and accepting responses. All Concord residents are encouraged to share their traffic safety experiences and improvement priorities.</p>
+            <span class="timeline-tag tag-active">● Active Now</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-date">Coming Soon</div>
+            <h3 class="timeline-title">Downloadable Reports &amp; Materials</h3>
+            <p>Draft plans, data summaries, technical reports, and presentation materials will be posted here as they become available throughout the planning process.</p>
+            <span class="timeline-tag tag-upcoming">Upcoming</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header">
+          <h4>Project Phases</h4>
+          <p>SS4A Comprehensive Safety Action Plan</p>
+        </div>
+        <div class="phase-list">
+          <div class="phase-item">
+            <div class="phase-num done">✓</div>
+            <div class="phase-name">Project Initiation &amp; Data Collection</div>
+            <div class="phase-status">Done</div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-num done">✓</div>
+            <div class="phase-name">Collision History Analysis</div>
+            <div class="phase-status">Done</div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-num active">●</div>
+            <div class="phase-name">Community Engagement &amp; Survey</div>
+            <div class="phase-status" style="color:var(--blue);font-weight:700;">Active</div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-num">4</div>
+            <div class="phase-name">High Injury Network Identification</div>
+            <div class="phase-status">Upcoming</div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-num">5</div>
+            <div class="phase-name">Safety Countermeasure Development</div>
+            <div class="phase-status">Upcoming</div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-num">6</div>
+            <div class="phase-name">Draft Plan &amp; Public Review</div>
+            <div class="phase-status">Upcoming</div>
+          </div>
+          <div class="phase-item">
+            <div class="phase-num">7</div>
+            <div class="phase-name">Final CSAP Adoption</div>
+            <div class="phase-status">Upcoming</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FEEDBACK
+============================================= -->
+<section id="feedback">
+  <div class="section-inner">
+    <div class="section-label dark">Provide Feedback</div>
+    <h2 class="section-title">Share Your Comments<br>&amp; Questions</h2>
+    <p class="section-desc">Have a comment about the project, a question for the team, or a specific safety concern? Use the form below to reach the City's SS4A project team directly.</p>
+
+    <div class="feedback-layout">
+      <div class="feedback-form">
+        <form id="feedback-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name <span>*</span></label>
+              <input type="text" class="form-control" placeholder="First name" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" class="form-control" placeholder="Last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span>*</span></label>
+            <input type="email" class="form-control" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Zip Code</label>
+            <input type="text" class="form-control" placeholder="e.g. 94520" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label>Type of Feedback</label>
+            <select class="form-control">
+              <option value="">Select one...</option>
+              <option>General comment about the project</option>
+              <option>Specific safety concern or location</option>
+              <option>Question for the project team</option>
+              <option>Request for more information</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Comments or Questions <span>*</span></label>
+            <textarea class="form-control" placeholder="Share your thoughts, concerns, or questions about the Concord Safety Action Plan..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            Submit Feedback
+          </button>
+          <div class="success-msg" id="success-msg">
+            ✓ Thank you! Your feedback has been received. We'll be in touch if we have follow-up questions.
+          </div>
+        </form>
+      </div>
+
+      <div class="feedback-sidebar">
+        <div class="info-block">
+          <h4>
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            About Your Feedback
+          </h4>
+          <p>All comments received through this form are reviewed by the project team. Please note that the City may be required to disclose certain information you provide as part of public records obligations.</p>
+        </div>
+
+        <div class="info-block">
+          <h4>
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Project Contacts
+          </h4>
+          <div style="font-family:Arial,sans-serif;font-size:13px;line-height:1.75;">
+            <p style="color:var(--text-dark);">
+              <strong style="color:var(--blue);">Abhishek Parikh</strong><br>
+              Deputy Director, Public Works<br>
+              <a href="/cdn-cgi/l/email-protection#df9ebdb7b6acb7bab4f18fbeadb6b4b79fbcb6aba6b0b9bcb0b1bcb0adbbf1b0adb8" style="color:var(--blue);"><span class="__cf_email__" data-cfemail="81c0e3e9e8f2e9e4eaafd1e0f3e8eae9c1e2e8f5f8eee7e2eeefe2eef3e5afeef3e6">[email&#160;protected]</span></a><br>
+              (925) 671-3139
+            </p>
+            <br>
+            <p style="color:var(--text-dark);">
+              <strong style="color:var(--blue);">Virendra Patel, TE</strong><br>
+              Transportation Program Manager<br>
+              <a href="/cdn-cgi/l/email-protection#4d3b243f2823293f2c633d2c3928210d2e243934222b2e22232e223f2963223f2a" style="color:var(--blue);"><span class="__cf_email__" data-cfemail="5b2d32293e353f293a752b3a2f3e371b38322f22343d3834353834293f7534293c">[email&#160;protected]</span></a><br>
+              (925) 671-3129
+            </p>
+          </div>
+        </div>
+
+        <div class="subscribe-block">
+          <h4>Stay Updated</h4>
+          <p>Subscribe to receive notifications when new data, reports, or engagement opportunities are posted.</p>
+          <div class="subscribe-input-row">
+            <input type="email" placeholder="your@email.com">
+            <button type="button" onclick="subscribeEmail(this)">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     MAP COMPLAINTS
+============================================= -->
+<section id="map-complaints">
+  <div class="section-inner">
+    <div class="section-label">Report a concern by location</div>
+    <h2 class="section-title">Map Complaints</h2>
+    <p class="section-desc">Click on a location on the map to report a safety concern. The shaded area shows the City of Concord boundary. You can submit anonymously or provide your details.</p>
+    <div class="map-complaints-container">
+      <div id="map-complaints-map"></div>
+      <p class="map-complaints-instruction">Click anywhere on the map to report a concern at that location. Fill in your name (optional, default Anonymous), contact details, and describe the issue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Complaint modal (shown when user clicks map) -->
+<div class="complaint-modal-overlay" id="complaint-modal-overlay">
+  <div class="complaint-modal" id="complaint-modal">
+    <div class="complaint-modal-header">
+      <h3>Report a concern at this location</h3>
+      <p id="complaint-modal-coords"></p>
+    </div>
+    <form id="complaint-form">
+      <div class="complaint-modal-body">
+        <label for="complaint-name">Your name</label>
+        <input type="text" id="complaint-name" name="name" placeholder="Anonymous" value="Anonymous">
+        <label for="complaint-contact">Contact (email or phone)</label>
+        <input type="text" id="complaint-contact" name="contact" placeholder="Optional">
+        <label for="complaint-text">Describe your concern</label>
+        <textarea id="complaint-text" name="complaint" placeholder="e.g. Poor visibility at this intersection, speeding vehicles..." required></textarea>
+      </div>
+      <div class="complaint-modal-actions">
+        <button type="button" class="btn btn-outline" id="complaint-modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="complaint-modal-submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =============================================
+     FOOTER
+============================================= -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>City of Concord<br>Safety Action Plan</h3>
+        <p>The Comprehensive Safety Action Plan is a federally funded initiative through the U.S. Department of Transportation's Safe Streets and Roads for All (SS4A) program, aimed at eliminating traffic fatalities and severe injuries in Concord.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#overview">Project Overview</a></li>
+          <li><a href="#project-area">Project Area</a></li>
+          <li><a href="#community-input">Community Input</a></li>
+          <li><a href="#collision-history">Collision History</a></li>
+          <li><a href="#plan-updates">Plan Updates</a></li>
+          <li><a href="#map-complaints">Map Complaints</a></li>
+          <li><a href="#feedback">Provide Feedback</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://app.maptionnaire.com/q/concordroadsafety" target="_blank">Report a Concern</a></li>
+          <li><a href="https://tjkm.maps.arcgis.com/apps/instant/interactivelegend/index.html?appid=606e302fcb07480e8f921d41a4e23652" target="_blank">Collision Map</a></li>
+          <li><a href="https://www.transportation.gov/SS4A" target="_blank">SS4A Program Info</a></li>
+          <li><a href="https://www.cityofconcord.org" target="_blank">cityofconcord.org</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <p>
+            <strong>Department of Public Works</strong><br>
+            City of Concord<br>
+            <a href="tel:9256713139">(925) 671-3139</a><br>
+            <a href="https://www.cityofconcord.org" target="_blank">cityofconcord.org</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© 2025 City of Concord · All Rights Reserved · Department of Public Works</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">cityofconcord.org</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+<script>
+(function() {
+  // Get your free token at https://account.mapbox.com/ and set it here or via window.__MAPBOX_TOKEN__
+  const MAPBOX_TOKEN = (typeof window !== 'undefined' && window.__MAPBOX_TOKEN__) || '';
+  const BOUNDARY_WKT = "SRID=4326;POLYGON((-122.0194790630131 38.02164945310018,-122.0187192879596 38.02075148927381,-122.0171757695244 38.02056153238131,-122.0159103769334 38.02019709366642,-122.0152853423923 38.01960735026008,-122.0151378786354 38.01929030437878,-122.0141991535765 38.01906577378762,-122.0123958766398 38.01863861557045,-122.0116744516417 38.01731381268883,-122.0113037485673 38.01714369244861,-122.0105160747601 38.01678220757567,-122.0088203166894 38.01687820131489,-122.0076102822916 38.01613904447327,-122.0068246063732 38.0156472524938,-122.0065515385177 38.01547941230211,-122.0054547158527 38.01480508907333,-122.0053961338926 38.01475630852899,-122.0050404429615 38.01446613268541,-122.0038306227083 38.01360325837427,-122.0036178872966 38.01343934723261,-122.00358464042 38.01341956816278,-122.002541593172 38.01243642669211,-122.0021459248146 38.01176394826591,-122.0016479354757 38.01185083728314,-122.0011823174075 38.01195572816767,-121.9998320901354 38.01226369801874,-121.9989577814981 38.01257000381218,-121.9988229987582 38.01261419773126,-121.9980404269515 38.01277694356538,-121.9979590133113 38.01264101598692,-121.9976739394135 38.01201154562848,-121.9974169476986 38.01121773185654,-121.9973092125409 38.01089199102257,-121.9972874160015 38.01055572496534,-121.9971028690493 38.01059609013285,-121.9968847392963 38.01064380047318,-121.9968684134485 38.01064737089199,-121.9967116938008 38.01115909795394,-121.9963966700539 38.01218770927952,-121.9962878079291 38.01220690031672,-121.9952882617677 38.01238311011303,-121.9929490027807 38.01333879874565,-121.9928747486162 38.0135564722156,-121.9919022032119 38.01461875293818,-121.9918326371949 38.01462745909797,-121.9901433728846 38.01483886643321,-121.9877176049743 38.01583123591924,-121.9877148767 38.01583234974666,-121.9860795700502 38.01424645706359,-121.9849098945664 38.01311206434126,-121.9839410923892 38.01217244665953,-121.9835831232305 38.01182241038312,-121.9783947374531 38.00674167542314,-121.9761351389757 38.00456302914228,-121.9760567639266 38.00448701052841,-121.9693454263174 37.99797655890787,-121.9687048046113 37.99735504912623,-121.9601927364664 37.99233798971045,-121.9573710329143 37.9906692278643,-121.9537232582576 37.98851171839645,-121.9514197033078 37.98714913135897,-121.9510559787688 37.98694018648005,-121.944637534028 37.98313368569939,-121.9419099094493 37.98151582602251,-121.941888599721 37.98150318492775,-121.9391397841211 37.9798726178342,-121.9391399765487 37.97625964336251,-121.9391402245939 37.97160283561413,-121.9399754178784 37.96916137360629,-121.9404805140685 37.96768477555975,-121.9404342992432 37.96624551451418,-121.940293293244 37.96625926062577,-121.9401039339471 37.96627771731221,-121.9399593287759 37.96629181414859,-121.9397493144599 37.966312281732,-121.939558234943 37.96633090807614,-121.9393431183985 37.96635187590883,-121.9391566850866 37.96637004313452,-121.9390407902638 37.9663813400938,-121.9376150809955 37.96652028555979,-121.9353256227483 37.96651270071873,-121.9353828130963 37.9682977155582,-121.9330947699125 37.9683434695986,-121.9329229428106 37.96295573373911,-121.9329108158289 37.96208097892259,-121.9329044499333 37.96139074598258,-121.9328609301601 37.95786428580658,-121.9328265497321 37.9557897996735,-121.9328299343753 37.95578992083749,-121.9368267424165 37.9558347028801,-121.9393307927626 37.95586269247963,-121.9394843160291 37.95566600825669,-121.9396854530868 37.9554083348953,-121.939720103374 37.95536394266324,-121.9399045345467 37.95524675763055,-121.9399233609627 37.95523479501834,-121.9401522677154 37.95514379436178,-121.9402271088883 37.95511486170462,-121.9403504114379 37.95508253506688,-121.9404819896169 37.9550480358,-121.940547963741 37.95503073519613,-121.9407298565112 37.95498304387975,-121.9407455135624 37.95497893862589,-121.940943071002 37.9549271380242,-121.9409787398206 37.95491778853438,-121.9411406225115 37.95487533896277,-121.9412222194561 37.95485394660302,-121.9413526633813 37.95481974133079,-121.941471010142 37.95478871206337,-121.9416812604125 37.95473358352191,-121.9417189839838 37.95472368880513,-121.9419688698611 37.95465816771194,-121.9420604197823 37.95463415187055,-121.9420610383909 37.95455629815587,-121.9421827099264 37.95453369524838,-121.9422717986494 37.95451707668073,-121.9424340081732 37.95448682043988,-121.9427404133752 37.95442966573103,-121.942809399747 37.95441679564007,-121.9430302526781 37.95437559782266,-121.9430882380703 37.95438121823538,-121.943295311215 37.95440129639863,-121.9434356081022 37.9544148989817,-121.9435030126092 37.95442142960398,-121.9436172149835 37.95440743365507,-121.9436701983622 37.95440094189804,-121.9439169850931 37.95437070290836,-121.9439680617527 37.95436512189813,-121.9441048377325 37.95435017654383,-121.9442332263944 37.95430020226418,-121.9443693245104 37.95424722216083,-121.9445164697205 37.95418994287964,-121.9446591837624 37.95413438461723,-121.9447163253677 37.95406217914889,-121.9447291857468 37.95404592735207,-121.9448251960018 37.95392460787762,-121.9449046793877 37.95382417427788,-121.9449619792606 37.95375176399672,-121.9450676570027 37.95361822790777,-121.9450911884377 37.95358849485596,-121.9452314368529 37.95341127396131,-121.9453584589151 37.95325075708173,-121.945397417009 37.95320153458179,-121.9454868512053 37.95308852111096,-121.9455583594132 37.95299815527437,-121.9456151505923 37.95292639335539,-121.9457137645047 37.9528017747468,-121.9457449042795 37.95276242382506,-121.9458580081802 37.95261950034258,-121.945910342806 37.95255336070446,-121.9460002962717 37.95243968625526,-121.9460779349618 37.95234157307691,-121.9461417285775 37.95226095656723,-121.9461941139423 37.95219476030248,-121.9462538150261 37.95211903993855,-121.9462888115744 37.95207465045355,-121.9464088917301 37.95192234794573,-121.946428205642 37.95189785296946,-121.9465970471079 37.9516836991704,-121.9466165296081 37.95165898583213,-121.946695482361 37.9515588412588,-121.9467211417164 37.95147502103379,-121.9467672345155 37.95132521068357,-121.9468507262909 37.95104912502532,-121.946883517115 37.95093879169098,-121.9469262987506 37.95086864055853,-121.9469506500223 37.95082870017715,-121.947387453688 37.95082064155722,-121.947489777053 37.95081875031294,-121.9477700496492 37.95097823291847,-121.948128276405 37.95118207163046,-121.9481375597956 37.95118735458004,-121.9483415626339 37.95120938169866,-121.9484578189388 37.95122192935288,-121.9487584768695 37.9513707745721,-121.9492318322674 37.95159701380536,-121.9494025628562 37.95161537954451,-121.9496452626658 37.95164148580097,-121.9497762359975 37.9516616299634,-121.9501020948714 37.95170697098812,-121.9502401772974 37.95172809251125,-121.9505349940618 37.95177317890471,-121.9509988407388 37.95193184416434,-121.9510001086548 37.95214908283784,-121.9509986475204 37.9524663873946,-121.95115973164 37.95271300950815,-121.9513455725707 37.95299753775593,-121.9524709237343 37.95361920188933,-121.9524190750003 37.9536619170296,-121.9516923106227 37.95425059828656,-121.9516902822976 37.95456755646782,-121.9516867773839 37.95511543858905,-121.952383847556 37.95566162924313,-121.9528693226813 37.95527703131972,-121.9534690668079 37.95480190241779,-121.9537608816102 37.95456773527253,-121.9538509533568 37.95449624208756,-121.9537785340854 37.95443904421926,-121.9537952575259 37.95432999872898,-121.9540317916936 37.95435279279676,-121.9545014627523 37.95401351495693,-121.9546960470097 37.95387295377312,-121.9546657258319 37.95384735718527,-121.9548398745712 37.95373454085821,-121.9553580059331 37.95339888637647,-121.9559006980737 37.95301991817844,-121.9563428460206 37.95267482443882,-121.9565250500835 37.95252796978111,-121.9562352814264 37.95229990469749,-121.9563716823695 37.95186326172966,-121.9565760679337 37.95162873096625,-121.9562883940853 37.95149139040876,-121.9558370413287 37.95125486892242,-121.9554596449509 37.95104883660139,-121.955172733441 37.95089220304515,-121.9548909872091 37.95073336148412,-121.95475734786 37.95065995548801,-121.954559034208 37.95055102368359,-121.9543588528403 37.95044106114536,-121.9541622382732 37.95033242135817,-121.9539751500537 37.95022806233134,-121.9537645667954 37.95011060163461,-121.9535656186138 37.94999962778131,-121.9533644332107 37.9498874060493,-121.9531698859487 37.94977888608877,-121.9529692067724 37.94966694221696,-121.9527729486935 37.94955746855273,-121.9525741932842 37.94944659701331,-121.9524101997184 37.94935511589784,-121.9521271836499 37.94919695116147,-121.951888715933 37.94906745674654,-121.9518556217051 37.94910159707518,-121.9511332595858 37.94870738051031,-121.9509983650218 37.94863376496315,-121.9509972107906 37.9485430893081,-121.9509159649803 37.94849922178641,-121.9509986693486 37.94841069108264,-121.9509997155986 37.94815129538124,-121.9510009762948 37.94783892651457,-121.9510021936887 37.94753748044337,-121.9510033083778 37.94726135754838,-121.9510044221311 37.94698466424814,-121.9510049708899 37.94684927376448,-121.9510055207635 37.9467126036944,-121.9510061555563 37.94644393607128,-121.951006813112 37.94616736546402,-121.9510068361951 37.94613820903754,-121.9510070419506 37.94588360297985,-121.9510086330848 37.94574856460973,-121.9510105772254 37.94547767043906,-121.9510112898136 37.94537836804667,-121.9510125944947 37.94519685508975,-121.9510126959167 37.94518256682644,-121.9510141434892 37.94498103856641,-121.9510145339253 37.94492659351783,-121.9510155685573 37.94478277797987,-121.9510165058096 37.94465212066683,-121.9510171077321 37.94456843666527,-121.9510184929304 37.94437575348847,-121.9510186042945 37.9443603459279,-121.9510200938496 37.94415340868106,-121.9510205081224 37.94409570673547,-121.9510214829715 37.94395970628764,-121.9510226224594 37.943801256383,-121.9510228238428 37.94377347734322,-121.9510243399496 37.94356202790836,-121.9510247273201 37.94350777571605,-121.9510257415769 37.94336704756758,-121.9510265683938 37.94325178875378,-121.9510272070426 37.94316271746657,-121.951027735415 37.94308928351112,-121.9510296784731 37.942818631584,-121.9510281108521 37.94263414139541,-121.951029628123 37.94233232993594,-121.9510306274198 37.942132261432,-121.951030690084 37.94212035255313,-121.9510317213945 37.94191419037056,-121.9510324597661 37.94176652163852,-121.9510328204991 37.94169446390413,-121.9510345478951 37.94134974815805,-121.9510338941545 37.94128893065144,-121.9510334128521 37.94128933755391,-121.9442782602188 37.9412936814656,-121.9442780032292 37.94117627877529,-121.9442762168247 37.94112022936982,-121.9442723791493 37.94057230185059,-121.9442714430604 37.94043815139705,-121.9442702388451 37.94026659664962,-121.9442694487437 37.94015307339717,-121.9442681024634 37.93996120856843,-121.9442668803468 37.93978634065828,-121.9442657757643 37.93962883019173,-121.9442646899274 37.93947269007121,-121.944263189591 37.93925960697221,-121.944262754991 37.93919777935341,-121.9442608327756 37.93892317033331,-121.9442617573161 37.93875686457681,-121.9442613102892 37.93844310970522,-121.94426114554 37.93832956254228,-121.9442611113985 37.93830620811274,-121.9442605700874 37.93792823708797,-121.9442605568123 37.93791990743222,-121.9442601343811 37.93762358678832,-121.9442599157576 37.93747236053812,-121.9442597313583 37.93734385073384,-121.9443049541468 37.9373441846358,-121.9446687586896 37.93734687555811,-121.944842949713 37.93734816260864,-121.9448928710661 37.93734853164371,-121.9452288803551 37.93735101467087,-121.9455939901028 37.93735370840715,-121.9457532468391 37.93735488307154,-121.9460032269666 37.93735673235766,-121.9459869096224 37.93733087207298,-121.9458892171374 37.93717604564274,-121.945833417107 37.9370876154157,-121.945664419026 37.93681980481157,-121.945596770775 37.93671258810749,-121.9455118994845 37.93657808212722,-121.9455722031703 37.93645185093997,-121.9457156259089 37.93615164713843,-121.9456226156417 37.93602922011644,-121.945495098234 37.93586137953483,-121.9454422679135 37.93579184321723,-121.9452469512053 37.93553476263845,-121.9450035688953 37.93521240234756,-121.9451531646083 37.93491270936584,-121.9452044307884 37.93481000589615,-121.9450846619723 37.93452131104197,-121.9448620370256 37.93398307714667,-121.9453110615034 37.93398474172162,-121.9454295481295 37.93398524762978,-121.945922457601 37.9339873551954,-121.9464083739912 37.93398890202472,-121.9470022934475 37.93399115256111,-121.9510533920806 37.93400641396449,-121.9556589544371 37.93403605829097,-121.9569116725986 37.93404082221178,-121.9569464532411 37.93404095651643,-121.9570272903842 37.93493027235898,-121.9571082061547 37.93582042144727,-121.9571880018315 37.93669823445983,-121.9571891006031 37.93670898193503,-121.9571920025947 37.9367304276476,-121.9571958470588 37.93675177793346,-121.9572006312783 37.93677301029836,-121.957209554285 37.93680457958652,-121.9572166560543 37.93682540219948,-121.9572205535696 37.93683573579044,-121.9572290188288 37.9368562334076,-121.9572383861048 37.93687648741347,-121.9572434028325 37.93688651343891,-121.9572540953412 37.93690634830381,-121.9572656545214 37.93692587781639,-121.9572675368238 37.93692885078334,-121.9572717558993 37.93693551650339,-121.9572780695868 37.93694507417516,-121.9572845942337 37.93695454003499,-121.957291318465 37.93696391422321,-121.957298253656 37.93697319659945,-121.9573053950971 37.93698237911181,-121.9573202728251 37.93700044393844,-121.957328007815 37.93700931815869,-121.9573440596677 37.93702674313201,-121.9573523706484 37.93703528404532,-121.9573608659481 37.93704370914509,-121.957369554667 37.93705201831897,-121.9573784150333 37.93706020372557,-121.957395739235 37.93707538726256,-121.9574545691611 37.93712533087582,-121.9574682915008 37.93713728961379,-121.9574772282635 37.93714542450977,-121.9574945561108 37.93716206417725,-121.9575029458984 37.93717056085488,-121.9575111433726 37.93717917164151,-121.9575191462053 37.93718789386266,-121.9575269589464 37.93719672746219,-121.9575345769397 37.93720566709094,-121.9575419955464 37.93721470830067,-121.9575562356313 37.93723309004367,-121.9575630435126 37.9372424334481,-121.9575696482935 37.93725186316066,-121.9575760466323 37.9372613828269,-121.9575822316863 37.93727099163029,-121.9575882033136 37.93728068236368,-121.9575939614965 37.93729045412625,-121.9575995040662 37.93730031235138,-121.9576048271494 37.93731023365815,-121.9576099321495 37.93732023154583,-121.957614814339 37.93733029706176,-121.9576194759753 37.93734042927692,-121.9576239112998 37.93735062465803,-121.9576321085059 37.93737119493812,-121.9576358667976 37.93738156087041,-121.9576393984938 37.93739197555444,-121.9576426933568 37.9374024391166,-121.9576457569854 37.93741294698223,-121.9576485938587 37.93742349549172,-121.9576511947526 37.93743407845117,-121.9576535609107 37.93744470125177,-121.957655697737 37.93745534940921,-121.9576575974106 37.9374660302289,-121.9576592608386 37.93747673198516,-121.9576606892469 37.93748745916848,-121.9576618779083 37.9374982028261,-121.9576628324747 37.93750896108607,-121.9576640288368 37.93753050892696,-121.9576642743171 37.93755207210305,-121.9576640177216 37.93757645382942,-121.9577073125428 37.93757668564126,-121.9577506850932 37.93757832400805,-121.957793979675 37.93757993178215,-121.9578116668903 37.93758058943337,-121.9578373085433 37.93758154722738,-121.9581665972121 37.93759381917871,-121.9585275599039 37.93760726535399,-121.9588933823669 37.93762089282149,-121.9592400204501 37.93763380632261,-121.9595832404933 37.93764658982123,-121.9599277894543 37.93765942348735,-121.9603196617488 37.93767401776078,-121.9603314289635 37.93678219630944,-121.9603357748072 37.93645263802477,-121.9603435411582 37.93586395532364,-121.9603476328519 37.93555395506021,-121.96034981968 37.93495892801106,-121.9603531509178 37.93405387926906,-121.9603794571989 37.92690243366538,-121.9621250971223 37.92689479728168,-121.9649582658953 37.92688235452774,-121.9649706650676 37.92507700081358,-121.9674518435691 37.92506770751387,-121.9674396951306 37.92578691015478,-121.9675291043382 37.92578774411334,-121.9697302523951 37.92580827242367,-121.9697168950694 37.92667619010764,-121.9697139988235 37.92686438361657,-121.9721480461303 37.92688902803688,-121.9722937679553 37.92689050022379,-121.9743117002034 37.92691089200355,-121.9745301328986 37.92691309583518,-121.9805781960669 37.92697398906328,-121.9806066226315 37.92386068347599,-121.9828541778585 37.92475670024839,-121.9842669429384 37.92584258597618,-121.9847801083095 37.92716474230404,-121.9851230214865 37.92775637001175,-121.9851246221993 37.92832756846343,-121.9847861655978 37.92882320521056,-121.983908129779 37.92871272553737,-121.9836737325892 37.92977618492523,-121.9841981724053 37.93011337317223,-121.9843163666212 37.93131236615795,-121.9850324961895 37.93147230750441,-121.9858497738453 37.93288493943867,-121.9861082818436 37.93320905151675,-121.9857262764639 37.93398272474235,-121.9853121407393 37.93434324487153,-121.9940348404464 37.940627856501,-121.9955117093426 37.94168974155809,-121.996702418911 37.94254497414746,-121.9970425470634 37.9427892688352,-121.9978183018587 37.94334643148849,-122.0005059751724 37.94527787635669,-122.0010434464239 37.94566410736792,-122.0019800361094 37.9463371231497,-122.0033095055338 37.94534696083627,-122.0048600094124 37.94419311045736,-122.006128990019 37.94324872385383,-122.006956460393 37.9426379987603,-122.0072867181803 37.94239172019671,-122.0092039591513 37.9409619646969,-122.0093584958983 37.94084920413061,-122.0099204136403 37.94042610098459,-122.0100434717664 37.94033581634367,-122.0101097898742 37.94042368445676,-122.010200052731 37.94054153567019,-122.0106166587509 37.94034180554286,-122.0106953545182 37.9402902775104,-122.0109599390811 37.94011704505549,-122.0111203107726 37.94001204088556,-122.0114231190934 37.93981378204369,-122.0118446878978 37.93953775502909,-122.0121922555824 37.93931018035696,-122.0128920946422 37.93885194075451,-122.0135872094356 37.93839678962183,-122.0136672630919 37.93834437166191,-122.014274382125 37.93794682733535,-122.0143042312313 37.93792734473062,-122.0146276421669 37.93764693159503,-122.0147115592222 37.93757557868236,-122.015008128773 37.93738048020051,-122.0153936357778 37.93712687253309,-122.0158246354564 37.93684333597221,-122.016056118 37.93669104827249,-122.0160326980867 37.93666302037662,-122.0162174736905 37.93654392051732,-122.0171407868575 37.93593993365391,-122.017454496793 37.93573134515838,-122.0176499313881 37.93563099168809,-122.0177334352849 37.93563399841083,-122.0180071392467 37.93564385566132,-122.018295386528 37.9356542300654,-122.0185599726239 37.93566375354785,-122.0188184103759 37.93567305720505,-122.0189617547603 37.93567821612854,-122.0190302272113 37.93567880734717,-122.0190738625987 37.93567452832495,-122.0191672489018 37.9356523189718,-122.0192437659823 37.93561819741888,-122.0192953698209 37.93558392849489,-122.0194422724731 37.93548323008037,-122.0196426239157 37.93534588765016,-122.01992159197 37.93515465327101,-122.0203959410898 37.93481177278186,-122.0205485104056 37.93470160406076,-122.0206545386096 37.93462503939239,-122.0207655523159 37.93454487627009,-122.0209295795356 37.93442642876887,-122.0209614448974 37.93440599842987,-122.0211326905627 37.93425756492784,-122.0212746546436 37.93415508042994,-122.0213739786373 37.93410433102939,-122.0216064173726 37.93398555850284,-122.0218417343903 37.93386531655528,-122.0221511980098 37.93370718746403,-122.0224634401247 37.93354763401373,-122.0229945277685 37.93327624968197,-122.0263704193244 37.93155107609429,-122.0266222325331 37.9318262665625,-122.0269071830824 37.93213766864756,-122.0271252871507 37.93237600990216,-122.0273124217887 37.93258051219116,-122.0274927925957 37.93277761784154,-122.0276727558431 37.93297427793055,-122.0278399133066 37.93315695037288,-122.0278607921137 37.93317976344079,-122.028034335721 37.93336940248187,-122.0282121950966 37.93356376047827,-122.0284020779805 37.93377125507881,-122.0286287283599 37.93401892766595,-122.0287510351581 37.93415256800392,-122.0290199079367 37.93444637418987,-122.0290756205399 37.93441772659567,-122.0296080179242 37.9341439407844,-122.0297451349532 37.93407343085389,-122.0300222310423 37.93393093525235,-122.0302649231836 37.93380612660842,-122.0305043238987 37.93368301184137,-122.0307453923139 37.93355904323524,-122.0309859577108 37.93343532664728,-122.0312316434972 37.93330897950838,-122.0314681477208 37.93318734747089,-122.0317123672154 37.93306175092103,-122.0318861051969 37.93297045422192,-122.0321519429698 37.93283388374665,-122.0324226710549 37.93269479277352,-122.0327160473068 37.9325440685558,-122.0330040638027 37.93239609757151,-122.0335515770417 37.93211480008069,-122.0337834472965 37.93199567177099,-122.0339094421633 37.93213180379216,-122.0340698339886 37.93230509370674,-122.0342281482844 37.93247614586989,-122.0343902127675 37.93265124200764,-122.0345496490732 37.93282349658759,-122.034708690462 37.93299532444861,-122.0349994351754 37.93330944997228,-122.0350385785821 37.93335173920882,-122.0351385132272 37.9334808139309,-122.0337015504093 37.93421815177183,-122.0337814767549 37.93432150353887,-122.033794237751 37.93433590988667,-122.0338317592235 37.93437954971874,-122.0338534611655 37.93440470118421,-122.0340788557641 37.93465272317235,-122.0341140889829 37.93469138870878,-122.0342787742813 37.93487217215074,-122.0343162117198 37.93491326455541,-122.0344931140509 37.93510745360555,-122.0345884062332 37.93521204345328,-122.0346762433266 37.93530846499023,-122.0346941980146 37.93532817535523,-122.034894422967 37.93554795994871,-122.0346032324269 37.93569850329094,-122.0344581498966 37.93577240328055,-122.0341661358171 37.93592265613773,-122.0340890806745 37.93596230206497,-122.033875860879 37.93607200618218,-122.0338206805517 37.93610039681356,-122.033583664196 37.93622234463487,-122.0335161979647 37.93625705914503,-122.0332850030909 37.93637600485748,-122.0332015403301 37.93641461234986,-122.0334211985325 37.93667059836667,-122.0340044202849 37.93728635536642,-122.0359758524168 37.9394238093853,-122.0371569525846 37.93881529343989,-122.0372506256168 37.93876703001746,-122.0411833481003 37.93673475764525,-122.0465363886152 37.93397662403854,-122.0465607975448 37.93396990836484,-122.0465850548036 37.93396971879416,-122.0466082017041 37.93397547583917,-122.0466334552139 37.9339913501335,-122.0467139437357 37.93408054472435,-122.0467631715569 37.93413680160281,-122.046802567016 37.93417768338423,-122.0468149980522 37.93420227085083,-122.0469775976785 37.93438775554994,-122.0469962987582 37.93440862757731,-122.0471407667446 37.93456984885879,-122.0473259971355 37.93477545886253,-122.047478141686 37.93494326462512,-122.0475045037702 37.93493047124485,-122.0476843758247 37.93512506257277,-122.0480200334156 37.93548817966266,-122.0480302726599 37.93549926086924,-122.0481921705435 37.93567439832302,-122.0483561774833 37.93585182290116,-122.0485370328636 37.93605623220284,-122.0486985192289 37.9362328495023,-122.0488612788744 37.93641085023584,-122.0488752402634 37.936432231059,-122.0490230504752 37.93659167700409,-122.0490427321785 37.93661003794611,-122.0491377597702 37.93671389258164,-122.0494261362261 37.93671173145015,-122.0494844989579 37.93678122925215,-122.0500038599563 37.93735181900855,-122.0501783824917 37.9375436553616,-122.0502333967372 37.93751235219322,-122.0502574410543 37.93753875137472,-122.0503365955819 37.93762562352692,-122.0504565066463 37.93775727192001,-122.0505612440188 37.93787226113504,-122.0506811338919 37.93800389155896,-122.0513960103407 37.93877621868155,-122.0514862876146 37.93887500194073,-122.0514727795544 37.93896577358078,-122.0519520122658 37.93949433623695,-122.0519085222174 37.93977123099089,-122.0517963267263 37.94041631705283,-122.0517711388904 37.94055828160436,-122.0516405059308 37.94130175242159,-122.0513824519925 37.94277035911759,-122.0513310953039 37.94276406861707,-122.0506948872236 37.9426861471488,-122.0505814528871 37.94268459896463,-122.0502443040617 37.94268207326497,-122.0500011438658 37.94268025385277,-122.0497895315973 37.94267866537175,-122.0497894295898 37.94270175432171,-122.0497886404274 37.94289264905386,-122.0497878235033 37.94308956182482,-122.0497870238679 37.94328202372586,-122.049786230587 37.9434734294218,-122.0497854321417 37.9436648604084,-122.0497846298044 37.94385844511538,-122.0497838218541 37.94405257776854,-122.0497823176238 37.94427228883409,-122.0497797350859 37.94454001039964,-122.0497756964674 37.94495906895006,-122.0497736232098 37.94517388173422,-122.0497734817783 37.94518866556371,-122.0497719620864 37.94534631933688,-122.0497804036561 37.94557981679392,-122.0498638807951 37.94561150019,-122.0501587887346 37.94585349345033,-122.0503936689898 37.94619461551293,-122.0504829722742 37.94650486636473,-122.0505832511838 37.94687436683258,-122.0506660323541 37.94701784273251,-122.0508167574549 37.94715812455961,-122.0509573682704 37.94725117698598,-122.0512845619988 37.94737684258899,-122.0515195471957 37.94748118638595,-122.05165181552 37.94755394257168,-122.0517034962457 37.94759250232556,-122.0517534603838 37.94763608671538,-122.0519245219257 37.94778006863629,-122.0520787033365 37.9480876747987,-122.0521734651928 37.94827311424936,-122.0524055717469 37.94857304254537,-122.0524321203952 37.94859910830299,-122.0524647375268 37.9487647507836,-122.0525038471046 37.9489633700407,-122.0525880654053 37.94894893692301,-122.0526473272458 37.94913872982296,-122.0527063474948 37.94932963243824,-122.0527685031512 37.94957196037188,-122.0527921266041 37.9496486956973,-122.0528594840231 37.94981209733982,-122.0530006519621 37.95004544528788,-122.0529861609587 37.95006022214572,-122.053047362727 37.95011824023367,-122.0531812478483 37.9502299370087,-122.0533575739921 37.95037703855573,-122.0534491314321 37.95045341332641,-122.0534956193001 37.95049220277296,-122.0535489682659 37.95063624018379,-122.0536204930463 37.95082937040853,-122.0536909337401 37.95101957268375,-122.0538168933713 37.95134391279957,-122.0538610280757 37.95145756651215,-122.0538325015752 37.95154287841099,-122.0538916852366 37.9518006485149,-122.053930980686 37.9521073928039,-122.0539326422442 37.95250716245156,-122.0539139889991 37.95264831483935,-122.0538827992468 37.95288422253862,-122.0539325981019 37.95298681888134,-122.0528583947506 37.95562143967473,-122.0530376413062 37.95566816916948,-122.0534080585218 37.95575949987454,-122.05289604119 37.95703451038086,-122.0522771332323 37.95849424991427,-122.0523687264764 37.95921885033792,-122.0526440981111 37.95980586704133,-122.0532924867078 37.96117092809293,-122.0540400325215 37.96253467906863,-122.054653280094 37.96292398277262,-122.0548347075264 37.96324890185673,-122.0551416581067 37.96370985897568,-122.0555201873942 37.96427830383076,-122.0558501163825 37.96477376054791,-122.0560962509769 37.96514336927665,-122.0560818035714 37.96519880785844,-122.0562235455957 37.96538044249792,-122.056275718406 37.96543435064319,-122.0563404073588 37.96547807805058,-122.0564151626223 37.96551019895135,-122.0564553097469 37.9655214451934,-122.0565238531383 37.96553213636082,-122.0565486925838 37.96553099284461,-122.0565734465289 37.96552903043273,-122.0565980797165 37.96552625049063,-122.056622543291 37.96552265726618,-122.0566467953193 37.96551825942185,-122.0566707926546 37.96551306203158,-122.0566944979531 37.96550707549961,-122.056717864787 37.96550031125095,-122.0567216221249 37.9654991759197,-122.0567442161023 37.96549192442794,-122.0567664100509 37.96548394469119,-122.0567881758444 37.96547525239917,-122.0568094739203 37.96546586068875,-122.0568303065729 37.96545577043111,-122.0568505509621 37.96544504001486,-122.0568702251427 37.96543366199344,-122.0568892930988 37.96542165576509,-122.0569066472368 37.9654102623395,-122.0570468262892 37.9653182302342,-122.0572747240171 37.96516861433604,-122.0575099945899 37.96501414292992,-122.0576626468209 37.96491392576157,-122.0578521640637 37.96478949789633,-122.0580078982508 37.96468725177943,-122.0581605916929 37.96458700095909,-122.0583511884291 37.96446186236888,-122.0585041324954 37.96436144918625,-122.0586569896096 37.96426108830823,-122.058850136482 37.96413454014782,-122.0590015845866 37.96403530936852,-122.0591568562334 37.96393357060246,-122.0593423567335 37.96381202725427,-122.0595076880864 37.96370369517984,-122.0596581184137 37.96360513116647,-122.0598508003802 37.96347888120548,-122.0599770128968 37.96339617885578,-122.0600256560764 37.9633620747268,-122.0601445476891 37.96326571505266,-122.0601977365694 37.96321528476632,-122.0603064400867 37.96309267556818,-122.060370226917 37.96300319681701,-122.0603809755325 37.96298377459425,-122.0603808135812 37.96296257522548,-122.0603697736342 37.96294325231474,-122.0605212117523 37.96274433253536,-122.0605848202633 37.96264436158541,-122.0607137732661 37.96248492353891,-122.0607702565901 37.96242721619467,-122.060900262672 37.96231369221945,-122.0610821591311 37.96218823408522,-122.0610499862698 37.96202461761894,-122.0610015925287 37.96177852513952,-122.0607070384306 37.96181365768554,-122.0606850032663 37.96182094493462,-122.0606677488112 37.9618328431545,-122.0606596635099 37.96183982635002,-122.060649326852 37.96184875234663,-122.0606382426683 37.96172358467407,-122.0606206870465 37.96162938467619,-122.0606325354527 37.96165229686081,-122.0606486622563 37.96166586202043,-122.0606692912993 37.96167481708046,-122.0606976782707 37.9616782683926,-122.0609763795189 37.96164600443236,-122.0609304174255 37.96139710434842,-122.0609155562905 37.9613166072513,-122.0608847539733 37.96114977724976,-122.0608752781176 37.96109847825691,-122.0608552357411 37.9609899211559,-122.0608504626407 37.9609640599088,-122.0608238455122 37.96081991524127,-122.060792581397 37.96065059430041,-122.060775417762 37.96055765609903,-122.0607382271762 37.96049286296785,-122.0606480860539 37.96033582042877,-122.0605647710894 37.96019067977719,-122.0605323555589 37.96013421565024,-122.0604823757034 37.96004714263083,-122.0603975325375 37.95989933850547,-122.0602752377179 37.95968628761959,-122.0603159369219 37.95965966653995,-122.0604811199318 37.95955160605264,-122.0606187353967 37.95946157938149,-122.0606657231926 37.95947972562909,-122.0611357334885 37.95966270823346,-122.0611937827741 37.95990120745618,-122.0612442808362 37.96015320963225,-122.0613091957889 37.96049895034722,-122.0613601613221 37.96077039602049,-122.0613857908678 37.96090689321897,-122.0614112079312 37.96104226861976,-122.0614272686231 37.96134399426996,-122.0615050538638 37.96175697745695,-122.0615463213837 37.96198397818963,-122.0615631071082 37.96205476726008,-122.0616427959477 37.96290945157943,-122.0618802182771 37.96370726258142,-122.0620283699668 37.96442669309258,-122.0623421519741 37.96617601957728,-122.0625265958435 37.96716602834261,-122.0631099796974 37.97029351850515,-122.0624959949378 37.97038721050312,-122.0607084756721 37.97065995482029,-122.0609079588145 37.97151724097572,-122.061305739857 37.97199840856984,-122.0616117688048 37.97236858626614,-122.0616876127043 37.9724603262989,-122.0619210550623 37.97271008356515,-122.0627428096078 37.97360699572459,-122.0629518930405 37.97383519209477,-122.0631325727258 37.97403239312835,-122.0639317947709 37.97393331555582,-122.0639496048419 37.97402278425969,-122.0639651679023 37.97402065267488,-122.0639924061104 37.97402100689386,-122.0640171081203 37.97403009854438,-122.0640350015141 37.97404635673904,-122.0640432158674 37.97406991407577,-122.064053348983 37.97410633198856,-122.0640965878168 37.97427320893427,-122.064036401909 37.97428035270946,-122.0642165884975 37.9747990219466,-122.0642979225896 37.9749849759726,-122.0643849711514 37.97517338104777,-122.0644242737458 37.97532797095591,-122.0645818973771 37.97584169727286,-122.0637308636779 37.97550055368107,-122.0640460079379 37.97599552624487,-122.0631980861145 37.97648029406984,-122.0627992633152 37.9768137047122,-122.0625799472578 37.97697406922445,-122.0619156619318 37.9774570686937,-122.0615521237786 37.97770138314324,-122.0607840900835 37.97807590855077,-122.0606407862763 37.97814035221244,-122.0599210289344 37.97846401361627,-122.0591562853337 37.9787829427593,-122.0584867135462 37.97905059590059,-122.0578507523987 37.97934215037969,-122.0571674357433 37.97963385111972,-122.0564784213564 37.97992798104871,-122.0560859030842 37.98009553155915,-122.0556910567112 37.98027108082089,-122.0553879321716 37.98039731519587,-122.0553282955202 37.98041923179496,-122.0550726919026 37.98051317502721,-122.0547438794305 37.98060231335179,-122.05440509594 37.9806637500614,-122.0540600520972 37.98069683705918,-122.0537125277828 37.98070118490089,-122.0533663375593 37.98067675426313,-122.0531009969721 37.98063812139413,-122.0525278376468 37.98053230125672,-122.0524442357444 37.98081597913716,-122.0524276565699 37.9808723181611,-122.0522421325554 37.98161187803096,-122.0521385030345 37.98212131028192,-122.0507294203566 37.98676881497232,-122.0507001789642 37.98687306059596,-122.0505993352701 37.98738279379687,-122.0505663661446 37.98789807516911,-122.0506016387244 37.98841326081796,-122.0507047584241 37.98892270591028,-122.0508276628397 37.98933548602221,-122.0509416610537 37.98960324989337,-122.0510900121549 37.98986233676185,-122.0516042271725 37.99110982449332,-122.0517842857504 37.99141805907274,-122.0528525617102 37.99298266296388,-122.0542258441453 37.99478561482775,-122.0554585080974 37.99639515618841,-122.0555814580429 37.99655569810251,-122.0565728661739 37.99813696882735,-122.0569558518553 37.99869399149518,-122.0562838286546 37.99892095844678,-122.0565109991305 37.99920420692423,-122.0558115017286 37.99944280378486,-122.0533126538405 38.00029511379681,-122.0532593785434 38.00032157897184,-122.0532320795736 38.00034397415056,-122.0531825361866 38.00042023510861,-122.0534888538507 38.00143967103489,-122.0535902607159 38.00168541474429,-122.0537964804041 38.00217462688971,-122.053810194767 38.00219171644201,-122.0538274312873 38.00220239608589,-122.0538552457457 38.00220915388605,-122.0540642661996 38.00247430596237,-122.0535493202664 38.00248714439261,-122.0532484900071 38.00254386846595,-122.0524983254078 38.00273080471647,-122.0523755867929 38.00276796286406,-122.0508537347632 38.00324945957591,-122.0505946610535 38.00332028394008,-122.05032764911 38.00336928604152,-122.0500556216061 38.0033959346166,-122.0497815678642 38.00339994355646,-122.0495084854211 38.0033812555532,-122.0492393626657 38.00334008377814,-122.0489771530429 38.00327687707585,-122.0488246430471 38.00322876125865,-122.0486087471588 38.0031621249123,-122.0483852315222 38.00311371281725,-122.0481565439454 38.00308404706563,-122.0480276600146 38.00307577969105,-122.047951177908 38.00361702891502,-122.0479416889305 38.00368417657668,-122.0478003731133 38.00468422492727,-122.0478027450319 38.0046906953713,-122.0481403836359 38.00561188041777,-122.048271837078 38.00596044772541,-122.0483723162084 38.00622804145068,-122.0481352560402 38.00632439411149,-122.0478603066622 38.00643659884519,-122.0464695145404 38.00699560490372,-122.0459276192982 38.00776224451119,-122.0454063311394 38.0085041587678,-122.0454937579564 38.00886813628976,-122.0456015376041 38.00931683282521,-122.0456724846966 38.00961220989615,-122.0459987463252 38.01097046302033,-122.0460439448129 38.01116562111454,-122.0460614294062 38.0112307308026,-122.0421493067353 38.01179753140792,-122.0423425664317 38.0126307939025,-122.0423569251835 38.01269268193895,-122.0387954575091 38.0131994637357,-122.035708466668 38.01364297691659,-122.0353440836362 38.01369532175664,-122.0353393439288 38.01372556032113,-122.0337345577803 38.01396109105404,-122.0332956269022 38.01402550588556,-122.0329185781157 38.01408096751524,-122.0322008897854 38.01418485637496,-122.0321948497949 38.01416245661778,-122.0319431937749 38.01419860746719,-122.0319484615159 38.01422139480018,-122.0319821936698 38.01436727078828,-122.0321364930553 38.01434493608144,-122.032183171983 38.01454676225666,-122.0322464533195 38.01482036780195,-122.0322580594928 38.01487055392472,-122.0323331005613 38.01519501936499,-122.0324026498455 38.01549570281404,-122.0324088082818 38.01552233079436,-122.0324841328925 38.01584799449954,-122.0325590456012 38.01617188560137,-122.032633181277 38.01649243280471,-122.0327082522702 38.01681697412335,-122.0327507397554 38.01700066646193,-122.032825719102 38.01732480246861,-122.0328482439381 38.01766820971118,-122.0327712928982 38.01802603234984,-122.0327009921436 38.01835294564491,-122.0326328423103 38.01866984048175,-122.0333190514971 38.01876407834822,-122.033552775873 38.01880238643229,-122.0342285245773 38.01888877811607,-122.0339600038781 38.02017420006969,-122.032769614841 38.02034701371612,-122.0323410690183 38.02040923081642,-122.0312500938086 38.02056759683859,-122.0306366143702 38.02053287501144,-122.0303766542615 38.0205181354435,-122.0297104551732 38.02048038555218,-122.0288195096393 38.02042989194853,-122.0281164921755 38.02039010929987,-122.0281093902269 38.02037957617175,-122.0281034207348 38.02036993672282,-122.0280970309347 38.0203604630992,-122.0280902258094 38.02035117596166,-122.0280830191359 38.02034208053882,-122.0280754123132 38.02033318942792,-122.0280674215444 38.02032451503499,-122.028059042442 38.02031606552652,-122.0280503048182 38.02030785042944,-122.0280412066933 38.02029988418682,-122.02803176414 38.0202921728987,-122.0280219865474 38.02028472996021,-122.028011888775 38.02027755788257,-122.028001475657 38.02027067011981,-122.0279907712373 38.02026407266898,-122.0279797780352 38.02025777721169,-122.0279685132436 38.02025178893249,-122.0279569940554 38.0202461130157,-122.0279452332386 38.0202407610107,-122.0279332410791 38.02023573458673,-122.0279210303635 38.02023104619392,-122.0279086226724 38.02022669285025,-122.0278960342085 38.02022268696171,-122.0278832729988 38.02021903112787,-122.0278703584765 38.02021572870204,-122.0278573090475 38.0202127884575,-122.0278441360248 38.02021020664367,-122.0278308555182 38.02020799116225,-122.0278174892199 38.02020614443645,-122.0278040462767 38.02020466815019,-122.0277905449087 38.02020356206818,-122.0277770079839 38.02020283040052,-122.027763443492 38.0202024739451,-122.0277498719305 38.02020249243721,-122.02773630801 38.02020288118131,-122.027722772414 38.02020364892128,-122.0277092809361 38.02020478824436,-122.0276958449452 38.02020629810264,-122.0276824781434 38.02020818012136,-122.0276692135359 38.02021043297317,-122.0276560496864 38.02021304225907,-122.0276430118333 38.02021601666414,-122.0276301102438 38.02021935695693,-122.0276173450575 38.02022295950916,-122.027549371797 38.02024378858046,-122.0271238541438 38.02032077343095,-122.0272799089767 38.0206456066136,-122.0274230409507 38.02094354100542,-122.0273117625581 38.02089595619179,-122.0271122570436 38.02081064226216,-122.0267556733714 38.02064593119832,-122.0263066854552 38.02046513733092,-122.0262212133622 38.02043072240317,-122.0259958029991 38.02058774207242,-122.0257027955581 38.02079183978411,-122.0253736140151 38.02102114381327,-122.0246134875118 38.02155061562163,-122.0243930291933 38.0214220053346,-122.0239633933301 38.02178594900532,-122.0230656432214 38.02254402886245,-122.0228607436524 38.02271702503419,-122.0212352917962 38.02233095449802,-122.0211488373629 38.02231041827069,-122.0194790630131 38.02164945310018),(-121.9688573141584 37.96850739108773,-121.968364069977 37.96814791579901,-121.9682831185697 37.96837131259499,-121.9682705273529 37.96840606592922,-121.9681767180313 37.96866325509446,-121.9681485652539 37.96874043726978,-121.9681426490431 37.96875665760648,-121.9681158403363 37.96883015649178,-121.96806110419 37.96898021566093,-121.9679868820356 37.96918370526204,-121.9679637200258 37.96924720884144,-121.9678713465508 37.9695004510494,-121.9678680243521 37.9695096060525,-121.9677877776457 37.96973080306985,-121.9677825914044 37.96974509497092,-121.9677136831558 37.96998878411288,-121.9676680097946 37.97023825363657,-121.9676574999248 37.97037567874568,-121.9676453315213 37.970534821176,-121.9676625775304 37.97088872662873,-121.9676627955672 37.97095776004691,-121.9676699446966 37.97120714045482,-121.9676761679877 37.9712223188428,-121.9677791770272 37.97147388003318,-121.967859709266 37.97167038266669,-121.9678901242113 37.97172297265735,-121.9680446053184 37.97199134607491,-121.9682012896172 37.97225394739975,-121.9683339400669 37.97247626683064,-121.9685479431599 37.97283492682525,-121.9683531967494 37.97299860804419,-121.9677801528165 37.97240761480242,-121.9675511758093 37.97217146299472,-121.9672894258084 37.97190150722057,-121.9670363942203 37.97164054290106,-121.9669281584853 37.97152891227221,-121.9670012564827 37.97132679182109,-121.9671174248743 37.97100557789226,-121.9673735447385 37.97029737667397,-121.9673789589529 37.97028240523659,-121.9675179222028 37.96990181174452,-121.9674430047187 37.96984639047773,-121.9672338677697 37.96969167663651,-121.9671097668954 37.96959986728047,-121.9668959309391 37.96944167975128,-121.9668843084619 37.96943307788292,-121.9666010870586 37.96922355540203,-121.9664725889113 37.96912682856309,-121.9665966446686 37.96902072465689,-121.9669604542362 37.96870955975308,-121.967122373355 37.96857106922195,-121.9671393083551 37.96855658556787,-121.9674210324926 37.96831562370629,-121.9677400575582 37.96855282490066,-121.9679523393668 37.9687098218487,-121.9679793363107 37.9686358214514,-121.9679844082774 37.96862168504424,-121.9680089388092 37.96855430322854,-121.9676602189739 37.96830203646452,-121.9673823758205 37.96810137356745,-121.9673915010606 37.96808809337697,-121.9676233138612 37.96789096834721,-121.9676288305924 37.96788641145934,-121.9676839544447 37.96783939773658,-121.9678485747166 37.96769946688271,-121.9678548342521 37.96769408345951,-121.9678988786568 37.96765663094678,-121.9681109361349 37.96747629718507,-121.9681247112209 37.96746458477084,-121.9683293327177 37.96729057227662,-121.9681362471799 37.96714902937369,-121.9680192291094 37.96706163579513,-121.9679310717979 37.966997420498,-121.9676732774019 37.96680964556916,-121.9676312641149 37.96677884759184,-121.9674964198898 37.96667999924593,-121.9673504069745 37.96657438875025,-121.9672896406192 37.96652968785002,-121.9675497154126 37.96630785338881,-121.9678345511503 37.96606490437477,-121.9680225220156 37.96590456877191,-121.9682127219823 37.96573930136221,-121.968410546581 37.96557607362212,-121.9682954629239 37.96548257113003,-121.9681534411335 37.96537784737857,-121.9679287230518 37.96521239428604,-121.9676986097366 37.96504360790316,-121.9673663845004 37.96479929225111,-121.9670363078371 37.96455582488365,-121.9667495049774 37.96434367992928,-121.9664495341334 37.96412120251136,-121.9663579989926 37.96405319106702,-121.966127657858 37.96388667527558,-121.9659175731279 37.96373322972835,-121.9658223382609 37.96381257611461,-121.9652458578142 37.96337887989775,-121.9645726916508 37.96296785137049,-121.9640743444547 37.9636365838886,-121.9640184992477 37.96357885530379,-121.9640009896294 37.96356106543948,-121.96386785958 37.96346311541079,-121.963744149106 37.96341941482947,-121.9637018676782 37.96340447460368,-121.9635723310682 37.96330696183733,-121.9635380886441 37.96329634101961,-121.9633444250422 37.96323626537458,-121.9630199407011 37.96316515908227,-121.9630846437217 37.96307675385451,-121.9631496536358 37.9629879320834,-121.9632766744291 37.96281769026596,-121.9632885887363 37.96280172570381,-121.9634741087105 37.96255308342361,-121.9634893958695 37.96253668599851,-121.96356558663 37.96243596253392,-121.9615699794317 37.96151914713155,-121.9615058972532 37.96161244858386,-121.9615011654798 37.96161882833118,-121.9613202328817 37.96186367662909,-121.9613025978216 37.96188754050404,-121.9611571093297 37.96208441983004,-121.9611165811174 37.96213926725764,-121.9610745573197 37.96219613540816,-121.9609920105014 37.96230783824296,-121.9608196216445 37.96254111535591,-121.9606666087864 37.96275100071405,-121.9606824832638 37.96276141502007,-121.9607973520286 37.96283676213983,-121.9606790773567 37.96299495893382,-121.9604780403297 37.96326385866284,-121.9604723936792 37.96327141389305,-121.9602694631837 37.96354283808775,-121.9602187481041 37.96361166817667,-121.9587484532383 37.96293753150412,-121.958699716362 37.96300416036222,-121.9583764487166 37.96345059605611,-121.9581828896334 37.96371119403248,-121.958004149047 37.96395169992257,-121.9584678331439 37.96416717557184,-121.9589838721233 37.96440697633724,-121.9591471572255 37.96448285378411,-121.9594711611004 37.96463341690195,-121.9595428464638 37.9646667267629,-121.9600563502976 37.96490534222602,-121.9604125185085 37.96442837349779,-121.9607662047389 37.96395471607504,-121.961057164038 37.96409018429504,-121.9607101562065 37.9645670445742,-121.9609935354393 37.96469906530223,-121.9612921953292 37.9648382061884,-121.9611846751512 37.96498321976618,-121.9615255581953 37.96514162901232,-121.9618642624468 37.9652990270655,-121.9625029648031 37.96559520305507,-121.96267191001 37.96567363146816,-121.9625475513634 37.96584153178095,-121.9623595611473 37.96609534452466,-121.9621807351987 37.96633678768494,-121.9621376762798 37.96639492237555,-121.9617216748762 37.96695656466049,-121.961985865338 37.96708275864817,-121.9620055821781 37.96725701587012,-121.9616431131796 37.96740661918005,-121.961167501682 37.96760291569012,-121.9609710000084 37.96762957428673,-121.9603942105159 37.96766006110323,-121.9598138718321 37.96769073491024,-121.9594654973653 37.96770914624613,-121.9592136262015 37.9677224599,-121.9591227667845 37.96772244612362,-121.9589894117286 37.96805981821343,-121.9585067025605 37.968481769509,-121.9585739600042 37.96852525577044,-121.959057100669 37.96883762786988,-121.9595746817913 37.96917226249414,-121.9602016943248 37.96957764474533,-121.9608046361077 37.96996745819946,-121.9609693444168 37.97017018975515,-121.9611442895164 37.9701722851305,-121.9614463804464 37.97048888131577,-121.9619542010154 37.97104087370558,-121.9619961854079 37.97116877577818,-121.9620654364536 37.97123004929136,-121.9624926002723 37.97160801249365,-121.9627996358401 37.97187967916305,-121.9631068543603 37.97215150317692,-121.9634186097889 37.97242733960973,-121.9638779276261 37.97283310337251,-121.9640301564066 37.9728404616509,-121.9644416720718 37.97286035195328,-121.9648559707305 37.97287641991284,-121.9650955951945 37.9728857106933,-121.9652795115324 37.97289420830818,-121.9657244075336 37.97291475810633,-121.9664198281387 37.97294684075165,-121.967175186698 37.97298144551657,-121.9675405748644 37.97299818500755,-121.9681427764056 37.97313819529676,-121.9681635036471 37.97315901463907,-121.9682619075675 37.97320553101468,-121.971595676404 37.97050052920682,-121.9714793849852 37.97041386165529,-121.9714565009992 37.9703957027479,-121.9712236651948 37.97022517283975,-121.9711678929968 37.97018432163218,-121.9709958123956 37.97005829481547,-121.9707290356561 37.96986290226861,-121.9705782812969 37.96975248513793,-121.9704053368771 37.96962768200557,-121.9701962714893 37.96947685979462,-121.9700913943837 37.96940062517299,-121.9698091807642 37.96919548339854,-121.969538866838 37.96899899769753,-121.9692697841992 37.96880339898735,-121.9689887474344 37.96859911111898,-121.9688573141584 37.96850739108773))";
+  function parseWKTPolygon(wkt) {
+    const s = wkt.replace(/^SRID=\d+;?/i, '').trim();
+    const match = s.match(/POLYGON\s*\(\s*\(\s*(.+)\s*\)\s*\)/s);
+    if (!match) return null;
+    const content = match[1].trim().replace(/^\s*\(\s*|\s*\)\s*$/g, '');
+    const ringStr = content.split('),(');
+    const coordinates = ringStr.map(str => {
+      const pts = str.split(',').map(pair => {
+        const parts = pair.trim().split(/\s+/).filter(Boolean);
+        return parts.length >= 2 ? [parseFloat(parts[0]), parseFloat(parts[1])] : null;
+      }).filter(Boolean);
+      const first = pts[0], last = pts[pts.length - 1];
+      if (first && last && (first[0] !== last[0] || first[1] !== last[1])) pts.push([first[0], first[1]]);
+      return pts;
+    });
+    return { type: 'Polygon', coordinates: coordinates };
+  }
+  function getBoundsFromPolygon(geojson) {
+    let minLng = Infinity, minLat = Infinity, maxLng = -Infinity, maxLat = -Infinity;
+    geojson.coordinates.forEach(ring => {
+      ring.forEach(([lng, lat]) => {
+        if (lng < minLng) minLng = lng;
+        if (lat < minLat) minLat = lat;
+        if (lng > maxLng) maxLng = lng;
+        if (lat > maxLat) maxLat = lat;
+      });
+    });
+    return [[minLng, minLat], [maxLng, maxLat]];
+  }
+  let mapInstance = null;
+  let boundaryGeoJSON = null;
+  let mapInitialized = false;
+  let complaintMarker = null;
+  function initMapComplaints() {
+    if (mapInitialized) return;
+    const mapEl = document.getElementById('map-complaints-map');
+    if (!mapEl || typeof mapboxgl === 'undefined') return;
+    mapInitialized = true;
+    mapboxgl.accessToken = MAPBOX_TOKEN;
+    const map = new mapboxgl.Map({
+      container: 'map-complaints-map',
+      style: 'mapbox://styles/mapbox/outdoors-v12',
+      center: [-122.03, 37.98],
+      zoom: 11
+    });
+    mapInstance = map;
+    map.addControl(new mapboxgl.NavigationControl(), 'top-right');
+    function fitBoundaryBounds(geojson) {
+      if (!geojson) return;
+      var bounds = getBoundsFromPolygon(geojson);
+      map.fitBounds(bounds, { padding: 40, maxZoom: 14, duration: 1000 });
+    }
+    map.on('load', function() {
+      var boundaryResolved = false;
+      function tryAddBoundary(geojson) {
+        if (boundaryResolved || !geojson) return;
+        boundaryResolved = true;
+        boundaryGeoJSON = geojson;
+        map.addSource('concord-boundary', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: boundaryGeoJSON } });
+        map.addLayer({
+          id: 'concord-boundary-fill',
+          type: 'fill',
+          source: 'concord-boundary',
+          paint: { 'fill-color': 'rgba(100, 100, 110, 0.28)', 'fill-outline-color': 'transparent' }
+        });
+        map.addLayer({
+          id: 'concord-boundary-line',
+          type: 'line',
+          source: 'concord-boundary',
+          paint: { 'line-color': '#3d5a80', 'line-width': 2, 'line-dasharray': [2, 1.5] }
+        });
+        fitBoundaryBounds(geojson);
+      }
+      var wkt = typeof BOUNDARY_WKT !== 'undefined' ? BOUNDARY_WKT : '';
+      var geojson = parseWKTPolygon(wkt);
+      if (geojson) tryAddBoundary(geojson);
+    });
+    map.on('click', function(e) {
+      const { lng, lat } = e.lngLat;
+      if (complaintMarker) complaintMarker.remove();
+      complaintMarker = new mapboxgl.Marker({ color: '#F55326' })
+        .setLngLat([lng, lat])
+        .addTo(map);
+      const coordsEl = document.getElementById('complaint-modal-coords');
+      coordsEl.textContent = 'Location: Looking up…';
+      document.getElementById('complaint-modal-overlay').classList.add('open');
+      document.getElementById('complaint-name').value = 'Anonymous';
+      document.getElementById('complaint-contact').value = '';
+      document.getElementById('complaint-text').value = '';
+      window._complaintLngLat = { lng, lat };
+      fetch('https://api.mapbox.com/geocoding/v5/mapbox.places/' + lng + ',' + lat + '.json?access_token=' + encodeURIComponent(MAPBOX_TOKEN) + '&types=address,place,neighborhood,locality')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          var place = (data.features && data.features[0]) ? data.features[0].place_name : null;
+          coordsEl.textContent = place ? 'Location: ' + place : 'Location: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
+        })
+        .catch(function() {
+          coordsEl.textContent = 'Location: ' + lat.toFixed(5) + ', ' + lng.toFixed(5);
+        });
+    });
+    window.addEventListener('resize', function() { map.resize(); });
+  }
+  function ensureMapInView() {
+    const section = document.getElementById('map-complaints');
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) initMapComplaints();
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) initMapComplaints();
+      });
+    }, { rootMargin: '50px', threshold: 0.01 });
+    var section = document.getElementById('map-complaints');
+    if (section) observer.observe(section);
+    if (window.location.hash === '#map-complaints') setTimeout(ensureMapInView, 100);
+    window.addEventListener('hashchange', function() { if (window.location.hash === '#map-complaints') setTimeout(ensureMapInView, 100); });
+    const overlay = document.getElementById('complaint-modal-overlay');
+    const cancelBtn = document.getElementById('complaint-modal-cancel');
+    const form = document.getElementById('complaint-form');
+    if (cancelBtn) cancelBtn.addEventListener('click', function() { overlay.classList.remove('open'); });
+    if (overlay) overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.classList.remove('open'); });
+    if (form) form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var apiBase = window.API_BASE || '';
+      const name = document.getElementById('complaint-name').value || 'Anonymous';
+      const contact = document.getElementById('complaint-contact').value || '';
+      const complaint = document.getElementById('complaint-text').value;
+      const loc = window._complaintLngLat || {};
+      const coordsEl = document.getElementById('complaint-modal-coords');
+      const location_address = coordsEl ? coordsEl.textContent.replace(/^Location:\s*/, '') : '';
+      var submitBtn = document.getElementById('complaint-modal-submit');
+      if (submitBtn) submitBtn.disabled = true;
+      fetch(apiBase + '/api/complaints', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, contact: contact, complaint: complaint, lat: loc.lat, lng: loc.lng, location_address: location_address || null })
+      }).then(function(r) {
+        if (r.ok) {
+          overlay.classList.remove('open');
+          form.reset();
+          document.getElementById('complaint-name').value = 'Anonymous';
+          alert('Thank you. Your concern has been recorded.');
+        } else {
+          alert('Submission failed. Please try again.');
+        }
+      }).catch(function() {
+        alert('Network error. Please try again.');
+      }).finally(function() {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+    });
+  });
+})();
+</script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll behavior
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+
+    // Active nav link highlighting
+    const sections = ['overview','project-area','community-input','collision-history','collision-snapshot','key-insights','plan-updates','map-complaints','feedback'];
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // Hamburger menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('nav-links').classList.remove('open');
+    });
+  });
+
+  // Form submission
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('feedback-form').style.opacity = '0.5';
+    setTimeout(() => {
+      document.getElementById('feedback-form').style.opacity = '1';
+      document.getElementById('feedback-form').reset();
+      const msg = document.getElementById('success-msg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 6000);
+    }, 600);
+  }
+
+  // Subscribe
+  function subscribeEmail(btn) {
+    const input = btn.previousElementSibling;
+    if (input.value && input.value.includes('@')) {
+      btn.textContent = '✓ Sub
